@@ -1,0 +1,40 @@
+Accessible Android Debloater (AAD) 1.5.0
+Created by Matej Plch and Codex.
+
+Getting started
+
+AAD is a free Windows app that helps you remove or disable unwanted preinstalled apps on an Android phone. The first scan makes no changes to your apps.
+
+What you need
+
+Windows 10 or 11 with .NET Framework 4.8, a phone running Android 9 or later and a data cable for USB. On supported phones with Android 11 or later you can try Wi-Fi via Alt+W instead of a cable. Back up important data before making changes. If you use a screen reader, check that your phone speaks.
+
+Your first scan over USB
+
+1. Extract the entire ZIP to a regular folder. Run AAD.exe. No installation or administrator privileges are needed for normal use.
+
+2. On your phone, turn on USB debugging in Developer options. Press F1 in AAD for detailed instructions. Connect one unlocked phone.
+
+3. Press Alt+N. If the tools are missing, you can review the licence and approve the download. Allow USB debugging on your phone only for your own computer. Then press Alt+N again.
+
+4. Press Alt+L to move to the list. Use the arrow keys to browse apps. F2 explains the effect of a change and F5 repeats the current status. If you are unsure, you can quit without making changes by pressing Alt+F4.
+
+Alt+A opens All apps. Search here and filter by disabled apps. F2 explains each decision. In the main window, Alt+Y chooses disable only when removal is available. Press Alt+W for experimental Wi-Fi and to verify your existing ADB 37.0.3. See F1 for details.
+
+Press Alt+B for Databases. Updates require confirmation. Press Alt+N to scan again afterwards. Weekly checks are optional. Local data works offline.
+
+Trying one change
+
+Press Space to check one nonessential app and press Alt+V. Press Escape during the eight-second countdown to cancel. Keep the cable connected until AAD finishes. Press Alt+P for the result.
+
+The shortcuts have different effects. Alt+V processes checked apps only. In the main list, Alt+D processes all recommended apps, including any you have unchecked.
+
+Press Alt+O to open Recovery. Select the change with Space, then press Alt+V. If the phone no longer has the installation files, you may need to reinstall the app. Recovery cannot guarantee that you will get your data back.
+
+Turn off USB debugging when you finish.
+
+Where to find help
+
+Open “2 - User guide.html” for detailed instructions. In NVDA browse mode, press H to move between headings. Press F1 inside AAD to open the built-in help.
+
+AAD.exe is unsigned. Use a package from a trusted source. When sharing AAD, pass on the complete ZIP including the “Source and licences” folder.

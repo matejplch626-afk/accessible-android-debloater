@@ -1,0 +1,225 @@
+com.opos.ads|Reklamní služba OPPO a Realme
+com.coloros.avastofferwall|Nabídky Avastu v ColorOS
+com.nearme.instant.platform|Služba rychlých aplikací InstantWeb
+com.nearme.gamecenter|Herní centrum Realme a OPPO
+com.coloros.gamespace|Herní prostor ColorOS
+com.oneplus.gamespace|Herní prostor OnePlus
+com.heytap.market|App Market (Realme, OPPO)
+com.vivo.appstore|Obchod s aplikacemi výrobce
+com.oplus.statistics.rom|Statistiky používání Realme a OPPO
+com.coloros.logkit.plugin.upload|Nahrávání diagnostických protokolů ColorOS
+com.coloros.feedback|Zpětná vazba ColorOS
+com.coloros.operationtips|Tipy a příručka telefonu
+com.oppo.partnerbrowsercustomizations|Propagační záložky prohlížeče
+com.nearme.themestore|Katalog motivů
+com.heytap.pictorial|Magazín zamykací obrazovky
+com.realme.as.music|Hudební přehrávač výrobce
+com.coloros.video|Přehrávač videí výrobce
+com.oplus.vip|Členský klub výrobce
+com.oplus.studycenter|Vzdělávací portál OPPO
+com.oplus.omoji|Animované postavičky Omoji
+com.oplus.aipaint|Kreslení pomocí AI
+com.oplus.aiwriter|Asistent psaní OPPO
+com.facebook.katana|Facebook
+com.facebook.appmanager|Instalační služba Meta
+com.facebook.services|Doprovodná služba Meta
+com.instagram.android|Instagram
+com.linkedin.android|LinkedIn
+com.zhiliaoapp.musically|TikTok
+com.sina.weibo|Weibo
+com.netflix.partner.activation|Aktivace partnera Netflix
+com.netflix.mediaclient|Netflix
+com.spotify.music|Spotify
+com.amazon.avod.thirdpartyclient|Amazon Prime Video
+com.amazon.mp3|Amazon Music
+com.amazon.kindle|Amazon Kindle
+com.audible.application|Audible
+com.amazon.appmanager|Instalační služba Amazon
+com.amazon.mShop.android|Amazon nákupy
+com.alibaba.aliexpresshd|AliExpress
+com.ebay.mobile|eBay
+com.booking|Booking.com
+com.groupon|Groupon
+com.shopee.id|Shopee
+com.xunmeng.pinduoduo|Pinduoduo
+com.tripadvisor.tripadvisor|Tripadvisor
+com.ubercab.eats|Uber Eats
+com.dailymotion.dailymotion|Dailymotion
+com.pandora.android|Pandora
+com.qiyi.video|iQIYI
+com.king.candycrush4|Candy Crush
+com.gameloft.android.ANMP.GloftA9HM|Hra Gameloft
+com.block.juggle|Block Blast
+com.katanlabs.bubblepop|Bubble Pop
+com.katanlabs.matchballgame|Match ’Em All
+com.katanlabs.worm.ioeatemall|Worm.io
+com.katanlabs.wordconnectwondersofview|Word Connect – Wonders of View
+com.fullmetalgamedev.fruitshooting|Fruit Shooting
+com.playphone.gamestore|Herní obchod PlayPhone
+com.blackview.dokegamecenter|Obchod s hrami
+com.hihonor.gameassistant|Herní asistent výrobce
+com.samsung.android.game.gamehome|Herní centrum Samsung
+com.samsung.android.app.news|Samsung News
+com.samsung.discover.sep|Samsung Discover
+com.samsung.mdl.radio|Samsung Radio
+com.samsung.android.kidsinstaller|Samsung Kids, instalační nabídka
+com.samsung.android.livestickers|Nálepky Samsung
+flipboard.app|Flipboard
+com.taboola.scoop|Doporučené články Taboola
+com.ironsource.appcloud.oobe|Reklamní nabídky AppCloud
+com.aura.oobe.deutsche|Nabídky aplikací Aura
+com.dti.blu|Reklamní instalátor Digital Turbine
+com.inmobi.installer|Reklamní instalátor partnerů
+com.opera.preinstall|Nabídka instalace Opery
+com.miui.msa.global|Xiaomi MSA • reklamní služba
+com.miui.systemAdSolution|Xiaomi System Ad Solution • reklamní služba
+com.miui.analytics|Analytika Xiaomi
+com.mi.global.shop|Obchod Xiaomi a POCO
+com.miui.bugreport|Zprávy o chybách Xiaomi
+com.miui.miwallpaper.mars|Animovaná tapeta Xiaomi
+com.asus.userfeedback|Zpětná vazba výrobci
+com.motorola.demo|Propagační ukázka výrobce
+com.att.tv|Zprávy a zábava operátora
+com.google.android.apps.books|Knihy Google Play
+com.google.android.apps.magazines|Zprávy Google
+com.google.android.videos|Filmy Google TV
+com.google.android.play.games|Hry Google Play
+com.google.android.apps.podcasts|Podcasty Google
+com.google.android.apps.youtube.music|YouTube Music
+com.google.android.apps.youtube.kids|YouTube Kids
+com.google.android.apps.youtube.creator|Studiové nástroje YouTube
+com.google.android.apps.youtube.vr|YouTube VR
+com.google.android.apps.aiwallpapers|Obrázkové tapety Google
+com.google.android.apps.plus|Sociální síť Google Plus
+com.hihonor.android.fmradio|Radio FM
+com.sonymobile.music.googlelyricsplugin|Doplňky hudby Sony
+com.hihonor.videoeditor|Editor videa výrobce
+com.blurb.checkout|Online tisk fotoknih
+com.microsoft.office.officehubhl|Microsoft 365 a Office
+com.microsoft.office.word|Microsoft Word
+com.microsoft.office.excel|Microsoft Excel
+com.microsoft.office.powerpoint|Microsoft PowerPoint
+com.microsoft.office.onenote|Microsoft OneNote • poznámky
+com.microsoft.office.outlook|Microsoft Outlook • pošta a kalendář
+com.microsoft.skydrive|Microsoft OneDrive • synchronizace souborů a fotek
+com.microsoft.appmanager|Microsoft Propojení s Windows
+com.microsoft.translator|Microsoft Translator
+com.skype.raider|Skype
+com.hancom.office.editor.hidden|Kancelářská sada Hancom
+cn.wps.moffice.lite.meizu|Kancelářská sada WPS
+com.samsung.android.app.spage|Samsung Free a Bixby Home
+com.samsung.ecomm.global.in|Samsung Shop
+com.sec.android.widget.samsungapps|Doporučené aplikace Samsung Galaxy
+com.sec.android.cloudagent.dropboxoobe|Dárková nabídka Dropbox od Samsungu
+com.sec.android.app.gamehub|Herní portál Samsung
+com.samsung.android.game.gametools|Herní nástroje Samsung
+com.samsung.android.app.vrsetupwizardstub|Instalační nabídka Samsung Gear VR
+com.samsung.android.app.social|Sociální doplněk Samsung
+com.samsung.android.airtel.stubapp|Nabídka operátora Airtel
+com.samsung.android.widgetapp.yahooedge.sport|Sportovní výsledky Yahoo
+com.samsung.android.arzone|Samsung AR Zone • efekty fotoaparátu
+com.samsung.android.stickerplugin|Katalog samolepek Samsung
+com.samsung.android.app.camera.sticker.stamp.preload|Samolepky fotoaparátu Samsung
+com.samsung.android.app.sketchbook|Samsung kreslení
+com.samsung.mobiletv|Televize Samsung
+com.sec.android.app.music|Hudba Samsung
+com.miui.android.fashiongallery|Magazín tapet Xiaomi
+com.mi.globalTrendNews|Zprávy Xiaomi
+com.mi.global.bbs|Fórum Xiaomi a POCO
+com.xiaomi.gamecenter.sdk.service|Doplňky herního centra Xiaomi
+com.oneplus.store|Obchod OnePlus
+com.oneplus.opsports|Sportovní zprávy OnePlus
+com.transsion.tips|Tipy výrobce
+com.vivo.feedback|Zpětná vazba Vivo
+com.google.android.music|Hudba Google Play
+com.google.android.apps.travel.onthego|Cestování Google
+com.vivo.dream.music|Hudba Vivo
+com.huawei.himovie.overseas|Videoportál Huawei
+com.lge.vrplayer|Virtuální realita LG
+com.dna.solitaireapp|Solitaire
+com.sukhavati.gotoplaying.bubble.BubbleShooter.mint|Hry Mint Games
+com.tripledot.triple.tile.match.pair.game.three.master.object|Triple Tile
+in.playsimple.tripcross|Slovní hry
+air.com.playtika.slotomania|Slotomania
+com.draftkings.dknativermgGP.vpl|Sázková aplikace DraftKings
+com.agui.game|Nabídky her
+com.realmecomm.app|Realme Community
+com.samsung.android.tvplus|Samsung TV Plus
+com.samsung.android.voc|Samsung Members
+com.microsoft.bing|Microsoft Bing
+com.microsoft.todos|Microsoft To Do • seznamy úkolů
+com.microsoft.office.officelens|Microsoft Lens
+com.microsoft.emmx|Microsoft Edge
+com.microsoft.teams|Microsoft Teams • komunikace
+com.microsoft.amp.apps.bingnews|MSN
+com.microsoft.xboxone.smartglass|Xbox
+com.microsoft.microsoftsolitairecollection|Microsoft Solitaire Collection
+com.microsoft.sudoku|Microsoft Sudoku
+com.einnovation.temu|Temu
+com.snapchat.android|Snapchat
+com.pinterest|Pinterest
+com.disney.disneyplus|Disney Plus
+com.kiloo.subwaysurf|Subway Surfers
+com.supercell.clashofclans|Clash of Clans
+com.supercell.clashroyale|Clash Royale
+com.supercell.brawlstars|Brawl Stars
+com.supercell.hayday|Hay Day
+com.roblox.client|Roblox
+com.rovio.baba|Angry Birds 2
+com.dts.freefireth|Free Fire
+com.tencent.ig|PUBG Mobile
+com.activision.callofduty.shooter|Call of Duty Mobile
+com.playrix.homescapes|Homescapes
+com.playrix.gardenscapes|Gardenscapes
+com.playrix.township|Township
+com.king.farmheroessaga|Farm Heroes Saga
+com.king.candycrushjellysaga|Candy Crush Jelly Saga
+com.igg.android.lordsmobile|Lords Mobile
+com.outfit7.mytalkingtom2|My Talking Tom 2
+com.miniclip.eightballpool|8 Ball Pool
+com.dreamgames.royalmatch|Royal Match
+com.moonactive.coinmaster|Coin Master
+com.scopely.monopolygo|Monopoly GO
+com.ea.gp.fifamobile|EA Sports FC Mobile
+com.playrix.fishdomdd.gplay|Fishdom
+com.mobilityware.solitaire|Solitaire od MobilityWare
+com.king.bubblewitch3|Bubble Witch 3 Saga
+com.easybrain.sudoku.android|Sudoku od Easybrain
+com.facebook.lite|Facebook Lite
+com.facebook.orca|Messenger od společnosti Meta
+com.heytap.browser|Internet, prohlížeč Realme a OPPO
+com.nearme.browser|Internet, prohlížeč výrobce
+com.mi.globalbrowser|Prohlížeč Mi
+com.huawei.browser|Prohlížeč Huawei
+com.vivo.browser|Prohlížeč vivo
+com.heytap.speechassist|Hlasový asistent Breeno
+com.coloros.speechassist|Hlasový asistent ColorOS
+com.miui.voiceassist|Hlasový asistent Xiaomi Mi AI
+com.huawei.hiassistantoversea|Hlasový asistent Huawei HiVoice
+com.huawei.vassistant|Hlasový asistent Huawei
+com.samsung.android.bixby.agent|Asistent Samsung Bixby
+com.transsion.aivoiceassistant|Hlasový asistent Folax
+com.google.android.apps.bard|Google Gemini
+com.zte.assistant|Hlasový asistent ZTE
+com.vivo.assistant|Asistent vivo
+com.onyx.aiassistant|Asistent Onyx Boox
+com.google.android.apps.assistant|Asistent Google Go
+com.google.android.apps.googleassistant|Asistent Google
+com.realme.link|Realme Link
+com.realme.wellbeing|Spánková kapsle Realme
+com.coloros.calculator|Kalkulačka ColorOS
+com.coloros.focusmode|Režim soustředění ColorOS
+com.coloros.smartsidebar|Chytrý postranní panel
+com.heytap.quicksearchbox|Vyhledávání HeyTap
+com.oppo.quicksearchbox|Vyhledávání OPPO
+com.oplus.ocar|Propojení s automobilem Car+
+com.oplus.portrait|Tapety Canvas
+com.google.android.apps.maps|Mapy Google
+com.google.android.calendar|Kalendář Google
+com.google.android.gm|Gmail
+com.google.android.apps.photos|Fotky Google
+com.shopee.br|Shopee Brazílie
+com.facebook.system|Instalátor aplikací Meta
+com.google.android.apps.subscriptions.red|Google One
+com.google.android.apps.docs|Disk Google
+com.coloros.soundrecorder|Audiozáznamník Realme a OPPO

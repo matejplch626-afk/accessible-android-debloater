@@ -1,0 +1,40 @@
+Accessible Android Debloater (AAD) 1.5.0
+Autory aplikace jsou Matěj Plch a Codex.
+
+Začínáme
+
+AAD je bezplatný program pro Windows, který pomáhá odebrat nebo vypnout nepotřebné předinstalované aplikace v telefonu s Androidem. První kontrola nic nemaže.
+
+Co budete potřebovat
+
+Windows 10 nebo 11 s .NET Framework 4.8, telefon s Androidem 9 nebo novějším a pro připojení přes USB datový kabel. U podporovaných telefonů s Androidem 11 a novějším můžete místo kabelu vyzkoušet Wi-Fi přes Alt+W. Před změnami si zálohujte důležitá data. Pokud používáte odečítač, ověřte, že telefon mluví.
+
+První kontrola přes USB
+
+1. Rozbalte celý ZIP do běžné složky. Spusťte AAD.exe. Program se neinstaluje a pro běžné použití nepotřebuje oprávnění správce.
+
+2. V telefonu zapněte v Možnostech pro vývojáře Ladění USB. Podrobný postup otevře v AAD klávesa F1. Připojte jeden odemčený telefon.
+
+3. Stiskněte Alt+N. Pokud potřebné nástroje chybějí, můžete po přečtení licence odsouhlasit jejich stažení. Na telefonu povolte ladění jen pro svůj počítač. Potom znovu stiskněte Alt+N.
+
+4. Alt+L přesune kurzor do seznamu. Šipkami procházejte aplikace. F2 vysvětlí dopad změny, F5 zopakuje stav. Pokud si nejste jistí, můžete skončit bez změn pomocí Alt+F4.
+
+Alt+A otevře všechny aplikace. V tomto přehledu můžete hledat a filtrovat vypnuté aplikace. F2 vysvětlí důvod. Alt+Y v hlavním okně volí pouhé vypínání, pokud lze aplikace i odebrat. Pro experimentální Wi-Fi a ověření vlastního ADB 37.0.3 použijte Alt+W. Podrobnosti jsou v F1.
+
+Alt+B otevře Databáze. Aktualizaci použijete až po potvrzení. Potom stiskněte znovu Alt+N. Týdenní kontrola je volitelná a bez internetu můžete dál pracovat s místními daty.
+
+Jak vyzkoušet jednu změnu
+
+Mezerníkem zaškrtněte jednu postradatelnou aplikaci a stiskněte Alt+V. Během osmivteřinového odpočtu můžete akci zrušit klávesou Escape. Do dokončení neodpojujte kabel. Alt+P otevře výsledek.
+
+Pozor na rozdíl mezi zkratkami. Alt+V zpracuje jen zaškrtnuté položky. Alt+D v hlavním seznamu zahrne úplně všechna doporučení, tedy i odškrtnuté položky.
+
+Alt+O otevře obnovu. Vybranou změnu označte mezerníkem a stiskněte Alt+V. Pokud v telefonu nezůstala instalační kopie, může být nutné aplikaci znovu nainstalovat. Obnova nezaručuje návrat dat.
+
+Po skončení vypněte v telefonu ladění USB.
+
+Kde hledat pomoc
+
+Podrobný návod najdete v souboru „2 - Uživatelská příručka.html“. V režimu prohlížení NVDA se mezi nadpisy pohybujte klávesou H. V samotné aplikaci otevře nápovědu F1.
+
+Soubor AAD.exe není digitálně podepsaný. Používejte balíček z důvěryhodného zdroje. Při dalším sdílení předejte celý ZIP včetně složky „Zdrojový kód a licence“.

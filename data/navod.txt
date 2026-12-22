@@ -1,0 +1,120 @@
+Accessible Android Debloater 1.5.0
+Česká příručka k AAD pro uživatele NVDA
+Autory aplikace jsou Matěj Plch a Codex.
+Windows 10 nebo 11 s .NET Framework 4.8, telefon s Androidem 9 nebo novějším. Používejte na svém telefonu po dokončení úvodního nastavení. Nejdříve ověřte, že funguje odečítač, máte hlas a máte zálohu důležitých dat.
+
+RYCHLÝ ZAČÁTEK S AAD 1.5.0
+Alt+N, Najít bloatware, nic nemění. Projděte doporučení a mezerníkem vyberte aplikace. Alt+V zpracuje pouze zaškrtnuté. Alt+D zahrne i nezaškrtnutá doporučení. Do osmi sekund můžete akci zrušit pomocí Escape. Alt+Y, Pouze vypínat, změní postup pro doporučení v této relaci, pokud program nabízí odebrání. Vypnutí obvykle skryje ikonu z nabídky aplikací. Rozhoduje spouštěč telefonu. Nejde o pouhé skrytí ikony.
+
+Alt+A otevře Všechny aplikace hlavního uživatele. Hledejte podle názvu nebo označení balíčku. Není-li název známý, uvidíte označení. Tabulátorem přejděte na filtr a šipkami zvolte třeba Vypnuté. V seznamu stiskněte F2 pro důvod, Ctrl+F pro nové hledání. Enter u dostupné položky přejde na její řádek v doporučeních, rozšířeném výběru nebo obnově. Zaškrtnutí zůstane beze změny. Escape se vrátí. Pro aplikace vypnuté mimo AAD zkontrolujte Nastavení telefonu, Aplikace.
+
+AKTUALIZACE DATABÁZÍ
+Alt+B otevře Databáze. Zvolte Zkontrolovat aktualizace. AAD porovná šest seznamů a licenční soubory obou zdrojů na GitHubu. Neodesílá seznam aplikací ani údaje o telefonu. Týdenní kontrola při spuštění je volitelná a ve výchozím stavu vypnutá. Sama nic nenainstaluje. Při kontrole nebo stahování můžete stisknout Escape. F5 zopakuje stav.
+
+Při dostupné změně zvolte Použít aktualizaci. Zkontrolujte souhrn a potvrďte. AAD ověří celou sadu. Po výměně ji sdílí obě jazykové verze. Zaškrtnutí se zruší. Stiskněte znovu Alt+N. Uložené změny zůstávají v Obnově. Nové záznamy samy nerozšiřují nabídku čištění. Změněné hodnocení či závislosti mohou aplikaci z nabídky vyřadit.
+
+Při výpadku internetu můžete pokračovat s místními daty. Přes Alt+B lze vrátit předchozí sadu nebo vestavěná data. Při poškození uložené aktualizace vyzkouší AAD při spuštění předchozí sadu a pak vestavěná data. Aktualizace nemění samotný program ani pravidla ochrany odečítačů a hlasů.
+
+Alt+W otevře Wi-Fi a ADB. Máte-li Google Platform-Tools pro Windows 37.0.3, můžete vybrat vlastní adb.exe. AAD ověří tři soubory a použije jejich místní kopii. Nespouští neznámou verzi. Alternativou je stažení po souhlasu s licencí.
+
+Bezdrátové připojení v AAD je experimentální. Pro první načtení doporučujeme USB. Při použití Wi-Fi postupujte takto. Odpojte USB. Na telefonu s Androidem 11 a novějším zapněte v Možnostech pro vývojáře Bezdrátové ladění. Telefon a počítač připojte ke stejné důvěryhodné Wi-Fi. S TalkBackem přejíždějte jedním prstem a potvrzujte dvojitým poklepáním. Zvolte Spárovat zařízení pomocí párovacího kódu. Na počítači zvolte Alt+W, Spárovat kódem. Porovnejte adresu a port s telefonem nebo je zadejte ručně. Zadejte šestimístný kód a potvrďte. Při chybě otevřete nový kód.
+
+Zvolte Připojit přes Wi-Fi. Porovnejte adresu a port na hlavní obrazovce Bezdrátového ladění. Port se od párovacího zpravidla liší. Podporovány jsou soukromé adresy IPv4 a porty 1024 až 65535 kromě 5555. Při dalším připojení začněte tímto krokem. Až AAD ověří jeden telefon, použijte Alt+N. Při změně spojení jej znovu ověřte přes Alt+W. Po práci použijte Odpojit Wi-Fi a v telefonu vypněte Bezdrátové ladění. Pro zrušení párování zvolte v telefonu spárovaný počítač a Zapomenout.
+
+CO UDĚLÁ AAD NA MÉM TELEFONU?
+Po načtení telefonu AAD automaticky vybere postup. Režim poznáte podle názvů tlačítek. F5 zopakuje stav. F2 u vybrané aplikace vysvětlí, co se s ní stane.
+
+Android 17 a novější. AAD aplikace rovnou vypíná pro hlavního uživatele. Nepokouší se je odinstalovat. Vypnutá aplikace zůstane v telefonu i s daty a obvykle zmizí z nabídky aplikací. Místo v úložišti tím neuvolníte. Přes Alt+O ji můžete znovu zapnout.
+
+Android 9 až 16. AAD nejdřív požádá o odebrání systémové aplikace pro hlavního uživatele se zachováním dat. Pokud Android odebrání odmítne a zásady zařízení to dovolí, zkusí aplikaci vypnout. Tlačítka se jmenují „Odstranit vybrané“ a „Odstranit všechny doporučené“. Partnerské nabídky bez systémové kopie pouze vypíná. Výjimkou jsou ověřené, dosud nespuštěné hry a partnerské aplikace z oddílů výrobce. Když lze všechny nabídnuté aplikace pouze vypnout, změní se také názvy tlačítek.
+
+Pokud telefon vypnutí nepovolí, AAD položku přeskočí a pokračuje další. Výsledek najdete přes Alt+P. Když nelze bezpečně ověřit verzi systému, připojení nebo ochranu důležitých služeb, AAD další změny zastaví. Po aktualizaci Androidu znovu načtěte telefon pomocí Alt+N.
+
+PRVNÍ PŘIPOJENÍ PŘES USB
+1. Otevřete v telefonu Nastavení, Informace o zařízení, Verze. Obvykle sedmkrát klepněte na Číslo sestavení nebo Číslo verze, případně zadejte PIN. V nastavení vyhledejte Možnosti pro vývojáře a zapněte Ladění USB. Názvy se podle značky liší. Odemknutí OEM ani režim Fastboot nepotřebujete.
+2. Odemkněte telefon a připojte datovým USB kabelem jediný telefon. Vypněte emulátory a bezdrátové ladění. Spusťte AAD.exe a stiskněte Alt+N. Pokud chybí nástroje Google, přečtěte si licenci. Tabulátorem přejděte na Souhlasím a stáhnout. Internet potřebujete pro stažení nástrojů, vyhledání ovladačů a kontrolu aktualizací databází. Při dotazu brány Windows Firewall na přístup adb.exe z veřejných a privátních sítí můžete zvolit Zrušit. Tento postup využívá pouze USB.
+3. Na displeji telefonu potvrďte ladění USB jen pro počítač, ke kterému jste se právě připojili. Pak znovu stiskněte Alt+N. Kontrola nemění aplikace.
+4. Alt+L přejde přímo do seznamu. V seznamu se pohybujte šipkami. Čte se název a ve druhém sloupci přesný identifikátor. Mezerník položku zaškrtne nebo odškrtne. Po načtení není nic zaškrtnuto. V hlavním seznamu Ctrl+A zaškrtne všechny, Ctrl+U zruší zaškrtnutí. Alt+V zpracuje pouze zaškrtnuté.
+5. Alt+D spustí zpracování všech doporučených, včetně nezaškrtnutých. Na Androidu 17 a novějším se tlačítka jmenují „Vypnout vybrané“ a „Vypnout všechny doporučené“. Klávesové zkratky jsou stejné na všech verzích. Před zahájením máte osm sekund na zrušení klávesou Escape. Během práce Escape zastaví další změny po probíhajícím kroku. Kabel do dokončení neodpojujte. Někdy je nutné potvrzení na telefonu.
+6. F5 zopakuje aktuální stav a ponechá vás na místě. K textu stavu se dostanete také tabulátorem. Alt+P otevře výsledek poslední dávky s verzí AAD, modelem telefonu, verzí Androidu a přehledem změn. U zpracovaných aplikací najdete název a identifikátor. F1 otevře tento návod. Pokud AAD právě nepracuje, můžete program zavřít pomocí Alt+F4.
+
+Pokud se seznamy aktivních a vypnutých aplikací rozcházejí, další změny se zastaví. Počkejte na dokončení případných aktualizací v telefonu. Potom stiskněte Alt+N a přes Alt+O zkontrolujte rozpracované změny.
+
+ROZPOZNÁVÁNÍ PŘEDINSTALOVANÝCH APLIKACÍ
+Kontrola původu aplikací funguje napříč značkami. AAD ověřuje cestu, oddíl výrobce jen pro čtení, verzi a údaje správce balíčků. Zkopírované aplikace bez instalačního zdroje potřebují přesnou shodu s APK na oddílu výrobce. Nenajde-li AAD vhodnou kopii, samotný název k odebrání nestačí. Rozšířený výběr Alt+R nabízí také ověřené přehrávače, záznamníky a některé obchody s motivy. Funkční dopady oznamuje F2. Nabídka závisí na konkrétním telefonu.
+
+Pokud výrobce odmítá změnu přes ADB, nastavte se v seznamu na aplikaci a stiskněte F6. Na podporovaných telefonech se otevře obrazovka Informace o aplikaci. Pokud je volba Deaktivovat dostupná, můžete ji použít. Telefon může vyžadovat ověření zámkem obrazovky. Kód zadávejte pouze na telefonu. Potom stiskněte v AAD Alt+N. Ruční změny nejsou v historii AAD, vracejí se přes Nastavení telefonu. Jestliže je volba šedá, AAD ji nemůže použít.
+
+NOVÉ VE VERZI 1.4.0
+Na realme se už do hlavního seznamu mohou dostat i dosud nespuštěné předinstalované partnerské aplikace jako Netflix, Booking.com, LinkedIn, Spotify, Temu a TikTok. AAD ověřuje původ na oddílu výrobce, metadata a verzi. U tří položek Amazonu v uživatelském úložišti musí navíc souhlasit SHA-256 s původním APK od výrobce. AAD nepovažuje samotnou chybějící informaci o instalátoru za doklad původu. Obnova po odebrání nemusí být možná. Pokud chcete něco ponechat, použijte Alt+V místo Alt+D.
+
+AAD rozlišuje vyhledávání služby rozpoznávání řeči od jejího poskytování. Chrání i vypnuté odečítače a hlasové syntézy. Obchod s motivy na realme se známým neaktivním sledováním oznámení lze nabídnout. Pokud služba získala přístup, AAD ji ponechá. Odebrání může omezit používání motivů, písem a tapet.
+
+Audiozáznamník a Videa v ColorOS jsou dostupné jednotlivě v Alt+R. Zde je lze pouze vypnout. Tím dočasně ztratíte přístup k jejich funkcím. Záznam obrazovky nemusí jít přehrát přímo z oznámení. AAD nemaže zvukové ani obrazové soubory. Přes Alt+O můžete vypnutou aplikaci znovu povolit. Podrobnosti čtěte přes F2 a F3.
+
+NOVÉ VE VERZI 1.3.2
+AAD na realme rozlišuje samostatné hry, herní centrum a službu rychlých aplikací InstantWeb. U šesti ověřených her z oddílu výrobce jen pro čtení kontroluje i název složky a APK, verzi, ikonu a to, zda je uživatel spustil. Nikdy nespouštěné hry může navrhnout k odebrání pro hlavního uživatele. U her označených „obnova nejistá“ může být po odebrání nutná nová instalace z obchodu. Od Androidu 17 je AAD pouze vypíná. 
+
+Pokud to telefon umožňuje, po načtení stiskněte F4 bez Alt. Na telefonu se otevře Spravovat rychlé aplikace. Zvolte Další možnosti, Vypnout službu InstantWeb, znovu Vypnout službu InstantWeb a poté Zastavit. Pozor, potvrzení nenávratně vymaže související data. AAD nic nepotvrdí za vás. Balíček může zůstat povolený i po vypnutí služby. F3 vysvětlí také vynechání magazínu s kategorií domovské obrazovky.
+
+NOVÉ VE VERZI 1.3.1
+Na některých telefonech realme nemají předinstalované aplikace systémový příznak. AAD ověřuje umístění APK na oddílu výrobce jen pro čtení, údaje instalátoru a stav aplikace. Původní, dosud nespuštěné zástupné balíčky Facebooku a Instagramu může zařadit do hlavního seznamu. Alt+D tyto dva zástupce pouze vypne. U dalších aplikací závisí postup na jejich původu a funkci. Podrobnosti zjistíte přes F2 a F3.
+
+NOVÉ VE VERZI 1.3
+AAD prochází obě databáze celé. Alt+N je jen kontrola. Klávesou F3 otevřete přehled rozpoznaných variant App Marketu, aplikací Meta, prohlížečů a asistentů a zjistíte, proč se zobrazily nebo proč zůstanou v telefonu. Escape přehled zavře.
+
+App Market (Realme, OPPO) je obchod výrobce. AAD zná com.heytap.market a com.oppo.market. Pokud obchod odeberete nebo vypnete, nemusíte dostávat některé aktualizace výrobce. Při společném výběru AAD zpracuje ověřené partnerské aplikace před obchodem. Obchod Google Play do nabídky nepatří.
+
+Předinstalovaný Facebook, Facebook Lite, Instagram a tři služby Meta mohou být v hlavním seznamu. Chcete-li něco ponechat, stiskněte v hlavním seznamu Ctrl+A, mezerníkem odškrtněte vše, co chcete zachovat, a použijte Alt+V. Pokud Facebook nebo Instagram používáte, zvažte i ponechání služeb Meta. Alt+D v hlavním seznamu zpracuje i nezaškrtnuté položky.
+
+Internet na telefonech Realme může být prohlížeč výrobce. AAD jej nabídne jen po ověření jiného aktivního výchozího prohlížeče pro HTTP i HTTPS a systémového WebView. Pokud ho chcete nahradit, nejprve si v telefonu zvolte jiný výchozí prohlížeč, vyzkoušejte otevření odkazů, zálohujte záložky a použijte Alt+N.
+
+Alt+R otevře rozšířený výběr, pokud něco dalšího vyhovělo kontrolám. Jde o předinstalované aplikace, jejichž funkce vám mohou chybět. Patří sem i někteří hlasoví asistenti, například Breeno, Bixby nebo Mi AI. Program vyžaduje rozpoznání jiného nastaveného asistenta. Chrání odečítače a hlasové výstupy. Pokud si nejste jistí, ponechte aplikaci zapnutou. F2 zobrazí podrobnosti. Mezerníkem označte jednotlivé položky a stiskněte Alt+V. AAD je pouze vypne. Ctrl+A a Alt+D tu nejsou k dispozici. Ctrl+U zruší výběr. Dalším Alt+R přejdete zpět. Alt+O nabídne obnovu.
+
+CO SE MĚNÍ
+Program prochází balíčky hlavního uživatele 0. Nabízí jen přesně určené předinstalované aplikace a nabídky dodané známým partnerským instalátorem nebo obchodem při úvodním nastavení. Pokud seznam kombinuje oba postupy, u partnerských nabídek určených k vypnutí je uvedeno „pouze vypnout“. U běžných obchodů musí Android výslovně označit úvodní instalaci nebo předinstalovaný balíček. I tak může jít o titul, který jste při nastavování zvolili dobrovolně. Pokud původ nelze rozlišit od běžné instalace, AAD ji vynechá. Uživatelské instalace z Google Play nebo z APK mimo systémovou kopii do nabídky nepatří.
+
+Zpracování probíhá v počítači. Porovnají se přesné názvy balíčků z telefonu s přibalenými databázemi UAD-ng a Android Debloat List a seznamem doplňkových titulů z Google Play. Databáze se částečně překrývají. Přísnější omezení má přednost. Kategorie replace u nepovinných aplikací znamená, že pro zachování dané funkce můžete potřebovat náhradu. Alt+D zahrnuje pouze hlavní seznam, včetně náhrad uvedených v něm. Podrobnosti ke zvolené aplikaci otevře F2. Vestavěné seznamy můžete aktualizovat přes Alt+B.
+
+Program vynechá neznámé položky, sdílené identifikátory UID a zjištěné služby zpřístupnění a hlasové syntézy včetně těch ze zdrojů mimo Google Play. Kromě názvů ověřuje i služby a deklarace balíčků. Pokud telefon odmítne povinnou bezpečnostní kontrolu, čištění se neprovede. Program nepotřebuje root, nemění systémový oddíl, sám nespustí Fastboot a nerestartuje telefon.
+
+U některých výrobců jsou nepovinné aplikace součástí konkrétních funkcí. Před čištěním přezkoumejte obchody výrobce, hry, sociální sítě a Microsoft 365. OneDrive nebo Outlook mohou v telefonu zajišťovat synchronizaci fotek, souborů, pošty či kalendáře. Ujistěte se, že nemáte neuložené nebo nesynchronizované údaje. Odstranění obchodu může ovlivnit aktualizace z tohoto obchodu. Potřebujete-li něco zachovat, vyberte jednotlivé položky a použijte Alt+V. U nového telefonu doporučujeme začít jednou postradatelnou položkou a vyzkoušet obnovu. Žádný seznam nemůže zaručit chování každé verze systému.
+
+AAD po každé změně ověří stav aplikace v telefonu. Prostor na systémovém oddílu se neuvolňuje. Aplikace se mohou vrátit po aktualizaci systému.
+
+REKLAMY NA TELEFONECH XIAOMI, REDMI A POCO
+Po načtení telefonu přes Alt+N otevřete z doporučení tlačítko Reklamy Xiaomi klávesami Alt+X. Tam najdete stav reklamních služeb a návod pro rozpoznané aplikace MIUI a HyperOS. Pouhé otevření okna nic nezmění.
+
+Pokud je některá služba dostupná, tabulátorem přejděte na Vypnout dostupné reklamní služby a potvrďte. Během osmi sekund lze akci zrušit klávesou Escape. Tato volba zahrne všechny způsobilé reklamní služby z tohoto okna bez ohledu na zaškrtnutí v hlavním seznamu. Ostatní aplikace nechá na pokoji. Pro výběr jediné služby použijte v hlavním seznamu mezerník a Alt+V. Alt+D zahrnuje i ostatní doporučené aplikace.
+
+AAD rozpoznává systémové balíčky com.miui.msa.global a com.miui.systemAdSolution. I na starším Androidu je pouze vypíná pro hlavního uživatele. Pokud systém změnu odmítne, AAD ji nebude obcházet. Alt+P otevře výsledek, Alt+O nabídne obnovu. AAD ověřuje stav služby. Některé aplikace zobrazují reklamy samostatně a vypnutí služby nezaručuje, že zmizí všechny reklamy.
+
+Další volby přímo v telefonu
+V Nastavení vyhledejte Autorizace a odvolání. Je-li tam msa, můžete u ní vypnout autorizaci a potvrdit odvolání. V aplikaci Zabezpečení nebo Optimalizace a v její části Čistič hledejte Přijímat doporučení. V aplikaci Stažené soubory otevřete nastavení v nabídce, u Motivů nastavení profilu. V aplikacích Hudba a Mi Prohlížeč zkuste rozšířená nastavení. Vypněte Zobrazovat reklamy nebo Doporučení, pokud jsou tyto volby k dispozici. Názvy se mohou lišit. Samotné vypnutí personalizace nesníží počet reklam. Ruční změny vraťte přímo v telefonu. AAD je v obnově neuchovává.
+
+OCHRANA ODEČÍTAČŮ A HLASŮ
+AAD je navržen s ohledem na bezpečnost nevidomých uživatelů. Rozpoznané odečítače a hlasové syntézy včetně Huawei ScreenReader, TalkBacku a řešení třetích stran vynechá i při zpracování celého seznamu. Ochranu ověřuje také před obnovením aplikace. Když povinné údaje chybějí, další změny zastaví. Podpora Huawei se vztahuje na zařízení s Androidem a funkčním ADB. Před prvním použitím zkontrolujte řeč v telefonu a vyzkoušejte změnu i obnovu jedné postradatelné aplikace. Každou kombinaci systému, odečítače a hlasu nelze předem ověřit.
+
+OBNOVA
+Po načtení stejného telefonu zvolte Alt+O. V seznamu jsou předchozí zásahy AAD včetně záznamů verze 1.0 a případných nedokončených pokusů. Mezerníkem zaškrtněte aplikaci a stiskněte Alt+V. Alt+D obnoví celý přehled. Alt+O se vrátí k doporučením.
+
+Vypnuté aplikace AAD znovu povolí. Dříve odebrané aplikace se pokusí obnovit ze systémové kopie v telefonu. To platí i po přechodu na Android 17. Obnova nezaručí stejnou verzi, přihlášení ani všechna data. Pokud výrobce odstranil původní kopii, použijte oficiální obchod. Záznam změn není záloha.
+
+OVLADAČE A SOUKROMÍ
+Pokud telefon není vidět, zkuste jiný kabel, port a přenos souborů místo pouhého nabíjení. Alt+U otevře pomocníka ovladačů. Pro rozpoznané rozhraní ADB nebo Fastboot bez ovladače může nabídnout přesně odpovídající ovladač z Windows Update. Potvrďte oprávnění správce jen v tomto případě. V novém okně zvolte Vyhledat ovladač. Instalace se potvrzuje samostatně. Pokud ovladač nenajde, použijte tlačítko Web výrobců nebo volitelné aktualizace ve Windows Update. Pro Realme používejte ovladač pro svůj model. Obecný ovladač Google není určen pro všechny značky.
+Po práci vypněte v telefonu ladění USB. Na sdíleném počítači také odvolejte autorizace ladění USB.
+
+Česká a anglická verze sdílejí nástroje i přehled změn. Při prvním použití se ukládají do %LOCALAPPDATA%\AAD. Pokud jste používali předchozí vydání, AAD dál využívá původní složku %LOCALAPPDATA%\AndroidCisticka. Složku obnova uchovejte, chcete-li se ke změnám vrátit. Klíč záznamu tvoří otisk identifikátoru telefonu, výrobce a modelu. Po továrním resetu staré záznamy nepoužívejte. Seznam aplikací se zpracovává v počítači a nikam se neodesílá.
+
+ZDROJE
+UAD-ng, Universal Debloater Alliance a přispěvatelé, databáze uad_lists.json, GPL v3. Výběr je dále omezen místními pravidly.
+https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation
+https://developer.android.com/tools/releases/platform-tools
+https://developer.android.com/studio/run/oem-usb
+https://www.mi.com/global/support/faq/details/KA-492666/
+https://www.mi.com/global/support/article/KA-12885/
+https://www.notebookcheck.net/How-to-turn-off-ads-on-Xiaomi-phones-quickly.1227806.0.html
+https://consumer.huawei.com/en/sustainability/information-accessibility/
+Android Debloat List, Copyright (C) 2022 Muntashir Al-Islam, AGPL v3 nebo novější. Datové soubory aosp, carrier, google, misc, oem.
+https://github.com/MuntashirAkon/android-debloat-list
+Accessible Android Debloater 1.5.0, zdrojový kód dostupný v přiloženém zdrojovém balíčku. Kód aplikace a UAD-ng se dodávají pod GPL v3. Pro část Android Debloat List platí AGPL v3. Nástroje Google se stahují zvlášť a řídí se licencí Google. Níže následují texty obou svobodných licencí.

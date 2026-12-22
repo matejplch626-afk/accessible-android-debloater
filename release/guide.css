@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fff;--ink:#172e40;--link:#075d88;--quiet:#395968;--accent:#086350;--panel:#edf7f4;--line:#b6cdd1;--focus:#bc4015}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101d27;--ink:#ecf3f8;--link:#97d6ff;--quiet:#bfd4e4;--accent:#8deac6;--panel:#1b3337;--line:#526e80;--focus:#ffc87a}
+}
+html{background:var(--paper);color:var(--ink);font:112.5%/1.65 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+body{margin:auto;max-width:49rem;padding:0 clamp(1rem,4vw,2.4rem) 2rem}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:.09em}
+a:focus-visible,[tabindex]:focus-visible{outline:.2rem solid var(--focus);outline-offset:.22rem}
+h1,h2,h3{line-height:1.23;text-wrap:balance;scroll-margin-block-start:1rem}
+h1{font-size:clamp(1.7rem,5vw,2.55rem);margin:.6rem 0 .4rem;letter-spacing:-.03em}
+h2{font-size:1.45rem;margin:.5rem 0 1rem}
+h3{font-size:1.17rem;margin:1.5rem 0 .5rem}
+header{border-top:.33rem solid var(--accent)}
+header p{margin-block:.35rem}
+.brow{color:var(--accent);font-weight:700;letter-spacing:.04em;margin-top:1rem}
+.author,footer{color:var(--quiet)}
+.summary{margin:1rem 0}
+.note{border-inline-start:.26rem solid var(--accent);background:var(--panel);padding:.8rem 1rem}
+nav,section,footer{border-block-start:1px solid var(--line);margin-block-start:1.8rem;padding-block-start:1.1rem}
+nav ol{columns:2;column-gap:2.5rem}
+nav li{break-inside:avoid}
+li{margin-block-end:.5rem}
+ol,ul{padding-inline-start:1.6rem}
+ol li::marker{font-weight:bold;color:var(--accent)}
+kbd{font:600 .94em "Segoe UI",system-ui,sans-serif}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:9rem 1fr;border-block-end:1px solid var(--line);padding:.45rem 0;gap:.45rem;break-inside:avoid}
+dt{color:var(--accent);font-weight:bold}
+dd{margin:0}
+@media(max-width:40rem){nav ol{columns:1}dl div{display:block}}
+@media(forced-colors:active){.note{border:2px solid CanvasText}a:focus-visible{outline:3px solid Highlight}}
+@media print{html{font-size:11pt;color:#000;background:white}nav,.back,.skip{display:none}h2,h3{break-after:avoid}a{color:inherit}}
