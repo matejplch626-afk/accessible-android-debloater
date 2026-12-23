@@ -1,127 +1,129 @@
 # Accessible Android Debloater (AAD) 1.5.0
 
-**Stáhnout poslední stabilní vydání z GitHubu**
+**[Číst česky](README.cs.md)**
 
-[Česky pro Windows (ZIP)](https://github.com/matejplch626-afk/accessible-android-debloater/releases/latest/download/AAD-CS.zip) · [Anglicky pro Windows (ZIP)](https://github.com/matejplch626-afk/accessible-android-debloater/releases/latest/download/AAD-EN.zip)
+**Download the latest stable release from GitHub**
 
-Autory aplikace jsou **Matěj Plch a Codex**.
+[English for Windows (ZIP)](https://github.com/matejplch626-afk/accessible-android-debloater/releases/latest/download/AAD-EN.zip) · [Czech for Windows (ZIP)](https://github.com/matejplch626-afk/accessible-android-debloater/releases/latest/download/AAD-CS.zip)
 
-[English documentation](README.en.md) · [Česká příručka](data/navod.txt) · [English guide](data/help.en.txt)
+Created by **Matej Plch and Codex**.
 
-## Jak začít s AAD 1.5.0
+[English guide](data/help.en.txt) · [Česká příručka](data/navod.txt)
 
-Pro vyzkoušení bez telefonu použijte po sestavení s testy soubor `build/cs/Demo.exe`. Ukázka má vlastní zkušební složku a model telefonu s Androidem 16. Změny na tomto modelu platí jen do ukončení. Program v `dist` naproti tomu pracuje s připojeným telefonem. Na realme 16 5G s Androidem 16 jsme v obou jazycích ověřili načtení a filtrování přes USB. Wi-Fi je experimentální a ověřili jsme ji zatím jen v simulaci. Testy rozhraní neověřují srozumitelnost hlasových hlášení NVDA.
+## Getting started with AAD 1.5.0
 
-Po Alt+N procházejte seznam šipkami. Mezerník označuje aplikace. Alt+V zpracuje jen označené. Alt+D zahrnuje i neoznačená doporučení, nikdy však rozšířený výběr ani celý telefon. Escape zruší osmivteřinové odpočítávání. Alt+Y volí pouhé vypínání, pokud lze i odebírat. Na Androidu 17 a vyšším používá tato verze nadále pouze vypínání.
+After building with tests, use `build/en/Demo.exe` to try the interface on a simulated Android 16 phone. The demo has its own test folder and starts over on each launch. The app in `dist` works with real phones. We tested scanning and filtering over USB in both languages on a realme 16 5G running Android 16. Wi-Fi support is experimental and has been tested in simulations only. Automated interface checks cannot verify spoken feedback from NVDA.
 
-Alt+A otevře přehled všech nainstalovaných balíčků hlavního uživatele. Hledejte podle názvu nebo označení a tabulátorem přejděte na filtr. F2 vysvětlí důvod. Enter v seznamu přejde na dostupnou položku v doporučeních, rozšířeném výběru nebo obnově. Předchozí zaškrtnutí se zachovají. Změny mimo AAD nemají záznam obnovy.
+Alt+N scans. Browse with arrows and check apps with Space. Alt+V processes checked apps only. Alt+D includes unchecked recommendations, excluding individual review and the phone inventory. Escape cancels the eight-second countdown. Alt+Y chooses disable only if removal is available. AAD still only disables apps on Android 17 and later.
 
-Alt+W otevře připojení. Pro vlastní instalaci vyberte adb.exe verze 37.0.3 pro Windows. Program ověří tři soubory podle přiložených otisků a použije vlastní kopii. U [bezdrátového ladění](https://developer.android.com/tools/adb#wireless) na Androidu 11 a vyšším porovnejte s telefonem párovací i připojovací adresu a port. AAD používá krátkodobý kód přes standardní vstup. Při chybějících údajích o identitě, portu TLS, změně spojení nebo více zařízeních se práce zastaví. Podrobnosti jsou v F1.
+Alt+A lists all installed packages for the primary user. Search by label or package ID and Tab to the filter. F2 explains the decision. Enter locates eligible rows in recommendations, individual review or recovery, keeping your previous checks. Changes outside AAD have no recovery record.
 
-Aplikace pro Windows 10 a 11 s .NET Framework 4.8 a telefon s Androidem od verze 9. Spouští se přímo soubor AAD.exe pod běžným uživatelským účtem. Návod je v souboru data/navod.txt a přímo v aplikaci pod F1. Pro první ověření na skutečném telefonu použijte Alt+N, zkontrolujte nabídku a přes F2 důvod doporučení. Zkuste jednu postradatelnou položku a její obnovení před použitím celé dávky.
+Alt+W opens the connection options. For an existing installation select adb.exe from Google Platform-Tools 37.0.3 for Windows. AAD verifies three files against its built-in hashes and works from a local copy. For [wireless debugging](https://developer.android.com/tools/adb#wireless) on Android 11 and later, compare both pairing and connection endpoints with the phone. The code is passed to ADB through standard input. Missing identity or TLS port, changed connections and concurrent devices stop processing. See F1 for details.
 
-## Aktualizace databází
+AAD runs on Windows 10 and 11 with .NET Framework 4.8 and supports phones running Android 9 or later. Run AAD.exe under your normal Windows account. Press F1 for the user guide. For the first test on a real phone, press Alt+N to scan, review the recommendations and press F2 to see why an app is listed. Try changing and restoring one nonessential app before processing a full batch.
 
-Alt+B porovná po volbě Zkontrolovat aktualizace šest datových souborů a licence ze dvou veřejných zdrojů. Týdenní kontrola při spuštění je volitelná. Samotná kontrola doporučení nezmění. AAD přes HTTPS čte pouze metadata z api.github.com a změněné soubory z raw.githubusercontent.com. Neodesílá údaje z telefonu.
+## Database updates
 
-Před použitím AAD ověří shodu dat s příslušnou revizí GitHubu, velikost, formát a kompatibilitu všech šesti seznamů. Nepřijme změnu licence. Přísnější pravidla mohou některá doporučení zablokovat. Nová data sama nerozšíří povolený výběr. Další položky se mohou zobrazit v přehledu aplikací. Dříve uložené změny zůstanou v Obnově, která před zásahem zopakuje bezpečnostní kontroly.
+Open Databases with Alt+B and choose Check for updates. AAD compares six data files and both licences from two public sources. Weekly checks at launch are optional. A check alone never changes recommendations. AAD reads repository metadata from api.github.com and changed files from raw.githubusercontent.com over HTTPS. No phone information is sent.
 
-Potvrzená výměna vyžaduje nové načtení telefonu přes Alt+N. Nedotkne se probíhající práce. Sada je uložená pod aktuálním profilem AAD v podsložce databases-v1. Při spuštění se ověří SHA-256 uloženého obsahu proti záznamu chráněnému systémem Windows pro aktuálního uživatele. K dispozici je návrat k minulé sadě a vždy i k vestavěným datům. Pro obě edice stačí jedna aktualizace.
+AAD checks data against the relevant GitHub revisions, sizes, schema and compatibility for all six files. A licence change stops the update. A stricter assessment can block a recommendation. New data cannot widen the set of permitted actions. Additional labels may be shown in All apps. Earlier changes remain in Recovery, which rechecks safety before acting.
 
-## Česká a anglická verze
+A confirmed switch requires a new scan with Alt+N. It cannot change a running batch. AAD stores the data in databases-v1 under its current profile. At startup it compares the SHA-256 of cached data with a reference protected by Windows for the current user. The previous set and the built-in data are available for rollback. One update covers both editions.
 
-Vyberte si jedno vydání podle jazyka. Obě mají stejné funkce, klávesové zkratky, bezpečnostní pravidla i formát obnovy. Každé obsahuje vlastní nápovědu, názvy aplikací, přístupné popisky pro NVDA a hlášení. Provozní údaje poskytnuté přímo systémem Windows nebo telefonem mohou zůstat v jazyce zařízení. Licence jsou v originálním znění.
+## Czech and English editions
 
-AAD je zdarma. Stačí rozbalit český nebo anglický ZIP a spustit AAD.exe. Každý archiv obsahuje stručný návod, příručku pro čtení v prohlížeči a složku s licencemi a kompletním zdrojovým kódem pro oba jazyky. Program není digitálně podepsaný. Nástroje Google se stahují až se souhlasem uživatele.
+Choose one edition in your preferred language. Both share the same features, keyboard shortcuts, safety rules and recovery format. Each includes its own help, app names, accessible labels for NVDA and notifications. Diagnostic messages supplied directly by Windows or the phone may appear in the system language. Licences are included in their original wording.
 
-## Posuzování aplikací napříč značkami
+AAD is free of charge. Extract the Czech or English ZIP and run AAD.exe. Each archive contains a quick start guide, an offline browser guide and a folder with licences and complete source code for both editions. The executable is unsigned. Google tools are downloaded separately with the user's consent.
 
-Při druhém testu na realme RMX5171 jsme v AAD 1.4.0 rozpoznali 18 cílových balíčků. Z toho 15 odebral správce balíčků pro hlavního uživatele a dva AAD vypnulo. Obchod s motivy odmítl zásah přes ADB. Podařilo se ho deaktivovat v Nastavení telefonu po ověření vlastníka. Změnu mimo AAD lze vrátit v Nastavení telefonu. Vlastní hlasový poslech není součástí tohoto měření.
+## Cross-manufacturer assessment
 
-- AAD rozhoduje podle vlastností aplikace a souborů napříč značkami. U APK bez systémového příznaku musí souhlasit metadata, cesta, připojení oddílu jen pro čtení a stav před prvním spuštěním. U kopií v uživatelském úložišti vyžaduje i shodu SHA-256 s rozpoznaným originálem. Při kontrole se nic neposílá na internet. Na některých zařízeních nejsou potřebné údaje čitelné.
-- V rozšířeném výběru Alt+R jsou také jednotlivě prověřené záznamníky, přehrávače a některé obchody s motivy. F2 vysvětlí dopad. AAD odlišuje dotaz na rozpoznávání řeči od jeho poskytování. Chrání odečítače i syntézy bez ohledu na aktivaci. Při nejasném přístupu k oznámením změnu neprovede.
-- F6 u položky seznamu otevře na podporovaných telefonech systémové informace o aplikaci. Změny na telefonu provádí vlastník sám. Stav aktualizuje Alt+N. Neaktivní tlačítko nelze použít. F4 vyhledává správu InstantWeb podle dostupné systémové aplikace.
-- Devět simulovaných konfigurací ověřuje různé varianty cest a oddílů bez ohledu na značku. Fyzicky byl testován jeden telefon. Kontrola identifikátorů na konkrétním modelu nemůže potvrdit shodu na všech verzích firmwaru.
+In a second test on a realme RMX5171, AAD 1.4.0 identified 18 target packages. The package manager removed 15 for the primary user and AAD disabled two. The phone declined ADB changes to Theme Store. Its own Settings allowed deactivation after owner verification. Undo that external change through Settings. This measurement did not include listening to speech.
 
-## Hry a rychlé aplikace v AAD 1.3.2
+- AAD uses app and file evidence across brands. For apps without the system flag, AAD checks metadata, paths, read-only mounts and first-launch state. For copies in user storage, the SHA-256 digest must also match a recognised original. Verification stays local. Some devices restrict the evidence that AAD can read.
+- Manual review with Alt+R includes individually assessed recorders, video players and some theme stores. F2 explains side effects. AAD distinguishes speech recognition queries from actual providers, preserves screen readers and speech engines even if disabled, and leaves uncertain notification access alone.
+- F6 opens system App info for the highlighted app on supported devices. Only the owner makes changes on the phone. Alt+N refreshes the state. Disabled buttons remain unavailable. F4 checks for the system InstantWeb management activity regardless of brand.
+- Nine simulated configurations exercise path and partition variants across manufacturers. One device has been tested physically. A match on that model cannot confirm compatibility with all firmware versions.
 
-Na realme se šest známých her dodává i na oddílu `/my_preload/del-app/`. AAD ověřuje přesný název složky, APK, záznamy o původu, jediný základní APK, verzi a neporušený stav před prvním spuštěním. U těchto her znovu kontroluje verzi při odebrání pro hlavního uživatele. Android nemusí zachovat systémovou kopii pro obnovu. Na Androidu 17 a vyšším zůstává režim vypnutí. Katalog přidává pět identifikátorů omezených na ověřenou instalaci výrobce, šestý již obsahoval.
+## Games and quick apps in AAD 1.3.2
 
-Na podporovaném realme otevře F4 správu InstantWeb na telefonu. Uživatel sám rozhodne o vypnutí, které maže data rychlých aplikací. AAD se nesnaží tuto volbu potvrzovat ani odvozovat stav služby ze stavu balíčku. Přehled F3 vysvětlí také ochranu magazínu s aktivitou HOME.
+On realme, six known games can ship on the `/my_preload/del-app/` partition. AAD verifies the specific folder and APK, provenance, a single base APK, version and never-launched state. It checks the version again at per-user removal. Android may lack a system copy for recovery. Android 17 and later retain the disable-only mode. Five of these IDs are new, restricted to verified factory preloads. One was already in the catalogue.
 
-## Rozpoznání předinstalovaných aplikací na realme v AAD 1.3.1
+On supported realme devices F4 opens InstantWeb management on the phone. Turning it off deletes associated quick app data and requires the user's own choice. AAD neither confirms the choice nor infers the service state from the package status. F3 also explains why the lock screen magazine with a HOME activity stays.
 
-Při testu české verze 1.3 na realme RMX5171 s Androidem 16 se po vypnutí Kalkulačky, zavření AAD a obnově shodovaly původní seznamy nainstalovaných, povolených a zakázaných aplikací i nastavení odečítače a hlasu. Kontrola ovládacích prvků a fokusu klávesnice neověřuje slyšitelnost řeči.
+## realme preloads in AAD 1.3.1
 
-Na tomto telefonu chyběl u předinstalovaných zástupných balíčků Facebooku a Instagramu systémový příznak. Verze 1.3.1 ověřuje i původ na oddílu výrobce jen pro čtení, přesnou cestu k APK, metadata a stav spuštění. Alt+D umí tyto dva ověřené zástupce jen vypnout. Ostatní aplikace rozpoznané touto metodou mohou být nejvýše v ručním výběru Alt+R.
+On a realme RMX5171 running Android 16, the Czech 1.3 edition disabled Calculator and recovered it after an AAD restart. Installed, enabled and disabled package lists and screen reader and speech engine settings matched the initial state. Checking controls and keyboard focus does not verify audible speech.
 
-## Co nově umí AAD 1.3
+Preinstalled Facebook and Instagram stubs on this device lacked a system flag. Version 1.3.1 also checks the manufacturer's read-only partition, exact APK path, package metadata and launch history. Alt+D can only disable those two verified stubs. Other matches detected this way are limited to manual review with Alt+R.
 
-Po načtení telefonu přes Alt+N otevřete klávesou F3 přehled pro App Market, aplikace Meta, prohlížeče a asistenty. Podle posledního načtení vysvětlí nabídku i důvody vynechání. F2 v seznamu popisuje změnu vybrané aplikace. Samotné načtení ani přehledy nic nevypínají.
+## What's new in AAD 1.3
 
-- **Hlavní seznam** zahrnuje prověřené předinstalované aplikace. Alt+D zpracuje všechny doporučené, i nezaškrtnuté. Chcete-li některé zachovat, stiskněte Ctrl+A, mezerníkem odškrtněte výjimky a použijte Alt+V. Pokud používáte Facebook nebo Instagram, zvažte i ponechání služeb Meta. App Market na Realme a OPPO zajišťuje některé aktualizace výrobce. Při společném výběru se zpracují partnerské nabídky před obchodem.
-- **Internet** a další podporované prohlížeče program nabídne až po ověření, že odkazy HTTP i HTTPS obsluhuje stejný jiný aktivní prohlížeč a lze určit aktuální systémovou komponentu WebView. Výchozí aplikaci ani WebView program neodebere. Před změnou si zálohujte záložky.
-- **Rozšířený výběr** přes Alt+R nabízí další kladně hodnocené aplikace s ikonou v nabídce a samostatně ověřené asistenty. Každou položku označte mezerníkem a vypněte pomocí Alt+V. Hromadný výběr a Alt+D jsou zde nedostupné. Dalším Alt+R se vrátíte. Výběry se uchovávají zvlášť do nového načtení telefonu. Alt+O otevře obnovu.
-- **Hlasoví asistenti** jako Breeno, Bixby nebo Mi AI mohou být v rozšířeném výběru, pokud je prokazatelně nastaven jiný aktivní asistent. Ochrana odečítačů, syntéz, hlasových dat a výchozích služeb má přednost. Nejednoznačné výsledky nepovolí zásah. AAD nemění výchozí aplikace ani nepřepíná asistenta.
+Scan with Alt+N, then press F3 for a report on App Market, Meta apps, browsers and assistants. It explains the results of the last scan, including reasons for keeping apps. Press F2 in a list for details about the selected app. Neither the scan nor either report changes any apps.
 
-Obě lokální databáze se vyhodnocují celé. Po sloučení 5 399 a 4 801 záznamů zbývá 5 440 jedinečných identifikátorů, s doplňkovými tituly 5 485. Kladné hodnocení, závislosti a ochrany dovolují dále zkoumat 2 301 položek, z toho 366 pro hlavní a 1 935 pro rozšířený výběr. Obě čísla jsou horní hranice napříč výrobci. Skutečná nabídka se zužuje podle telefonu, instalátoru, aktuálních rolí a služeb. Název aplikace na ploše sám o sobě nestačí.
+- **Main list** covers reviewed preinstalled apps. Alt+D processes all recommendations, including unchecked items. To keep some apps, press Ctrl+A, uncheck exceptions with Space and use Alt+V. If you use Facebook or Instagram, consider keeping Meta services too. App Market on realme and OPPO provides some manufacturer updates. When both are selected, partner apps are processed before their store.
+- **Internet** and other supported browsers are offered only if the same different active browser handles both HTTP and HTTPS and AAD can identify the current WebView provider. AAD keeps the default browser and WebView. Back up your bookmarks first.
+- **Review more apps** with Alt+R to see other positively rated apps with launcher icons and individually verified assistants. Select each app with Space and disable the selection with Alt+V. Bulk selection and Alt+D are unavailable here. Press Alt+R again to return. The two lists retain separate selections until you rescan. Alt+O opens recovery.
+- **Voice assistants** such as Breeno, Bixby or Mi AI may appear in the review list when a different active assistant is configured. Protection of screen readers, speech engines, voice data and default services takes priority. Ambiguous results prevent changes. AAD does not change defaults or switch assistants.
 
-## Novinky verze 1.2
+Both local databases are evaluated in full. Their 5,399 and 4,801 entries produce 5,440 distinct identifiers, or 5,485 with supplementary titles. Ratings, dependencies and safeguards allow further checks on 2,301 candidates, 366 for the main list and 1,935 for individual review. These are upper limits across manufacturers. Actual eligibility depends on the device, installation source, current roles and services. A name on the home screen alone is insufficient.
 
-### Reklamy na Xiaomi, Redmi a POCO
+## What’s new in version 1.2
 
-Po načtení telefonu otevřete z doporučení **Alt+X, Reklamy Xiaomi**. Zkontrolujte stav služeb a tabulátorem přejděte na „Vypnout dostupné reklamní služby“. Pokud nelze bezpečně nabídnout ani jednu službu, zůstane dostupný návod. Otevření okna nic nemění. Potvrzením spustíte osmivteřinové odpočítávání, které zrušíte klávesou Escape. Tato akce používá jen dostupné reklamní služby a ignoruje výběr v hlavním seznamu. Pro vypnutí jedné služby ji samostatně zaškrtněte v hlavním seznamu a stiskněte Alt+V. Alt+D zahrnuje i další doporučené aplikace.
+### Ads on Xiaomi, Redmi and POCO devices
 
-- AAD kontroluje přesný název výrobce v telefonu a systémový původ balíčku. Zná `com.miui.msa.global` a `com.miui.systemAdSolution`. Oba balíčky musí projít společnými pravidly obou databází, kontrolou služeb a oprávnění. Názvy modelů ani částečná shoda nestačí.
-- U těchto dvou služeb vždy používá [příkaz Androidu pro vypnutí](https://developer.android.com/tools/adb#pm) `pm disable-user --user 0`, včetně dávek na Androidu 9 až 16. Překontroluje výsledek a zapíše ho do protokolu Alt+P. Při zamítnutí se nepokouší balíček odinstalovat ani měnit ochrany telefonu. Alt+O umožní obnovu, včetně dřívějšího odebrání MSA verzí 1.1.1, pokud zůstala systémová kopie.
-- Vypnutí reklamní služby může omezit část reklam. AAD nedokáže změřit jejich počet v jednotlivých aplikacích. [Xiaomi upozorňuje, že vypnutí personalizace nesníží počet reklam](https://www.mi.com/global/support/article/KA-12885/). Aplikace jako Zabezpečení a Čistič mají [samostatná nastavení doporučení](https://www.mi.com/global/support/faq/details/KA-492666/).
-- Alt+X podle instalovaných aplikací nabídne návod také pro Motivy, Hudbu, Stažené soubory a Mi Prohlížeč. V telefonu lze podle verze systému odvolat autorizaci msa. [Přehled voleb v HyperOS včetně POCO](https://www.notebookcheck.net/How-to-turn-off-ads-on-Xiaomi-phones-quickly.1227806.0.html) popisuje i nastavení uvnitř aplikací. Ruční změny nejsou součástí obnovy AAD. Názvy a dostupnost přepínačů se liší podle firmwaru.
+Scan your phone and press **Alt+X, Xiaomi ads** from the recommendations view. Review the services and press Tab to reach “Disable available ad services”. If no service is eligible, you can still read the guide. Opening the window makes no changes. Confirmation starts an eight-second countdown that you can cancel with Escape. This action only targets available ad services and ignores the main list selection. To disable one service, check just that service in the main list and press Alt+V. Alt+D includes other recommended apps as well.
 
-### Bezpečnost nevidomých uživatelů
+- AAD checks the exact manufacturer reported by the phone and verifies that the package is a system app. It recognises `com.miui.msa.global` and `com.miui.systemAdSolution`. Both packages must pass the shared database, service and permission checks. Model names and partial matches alone are insufficient.
+- For both services AAD always uses [Android's disable command](https://developer.android.com/tools/adb#pm) `pm disable-user --user 0`, even in batches on Android 9 to 16. It verifies the result and records it in the Alt+P report. If Android refuses, AAD respects the restriction and does not attempt removal or change device protections. Alt+O opens Recovery, which can also restore MSA removed by version 1.1.1 when a system copy remains.
+- Disabling an ad service may reduce some ads. AAD cannot measure ads inside individual apps. [Xiaomi explains that turning off personalisation does not reduce ad volume](https://www.mi.com/global/support/article/KA-12885/). Apps such as Security and Cleaner have [separate recommendation settings](https://www.mi.com/global/support/faq/details/KA-492666/).
+- Where the corresponding apps are installed, Alt+X also provides guidance for Themes, Music, Downloads and Mi Browser. Some firmware versions allow you to revoke msa authorisation on the phone. This [overview of HyperOS settings, including POCO](https://www.notebookcheck.net/How-to-turn-off-ads-on-Xiaomi-phones-quickly.1227806.0.html) also covers in-app options. Manual changes are outside AAD Recovery. Labels and availability vary by firmware.
 
-AAD vynechává rozpoznané odečítače, hlasové syntézy a hlasová data i při hromadném čištění. Vedle kontrol názvu a funkcí balíčku chrání výslovně také [Huawei ScreenReader](https://consumer.huawei.com/en/sustainability/information-accessibility/) s identifikátorem `com.bjbyhd.screenreader_huawei`. Ochrana platí i při chybějícím záznamu této služby v odpovědi systému. Před každým příkazem obnovy se znovu ověří deklarace balíčku i chráněné služby. Nejasný stav dané aplikace vede k přeskočení a uchování záznamu. Selhání povinné kontroly zastaví další změny.
+### Safety for blind users
 
-Vývoj počítá s více výrobci a co nejširším záběrem od aplikací výrobce po partnerské hry, reklamní služby a předinstalované kancelářské nástroje. Přítomnost v databázi není důvodem k automatickému zásahu. Simulace pokrývají také Huawei s Androidem a rodinu Xiaomi. U těchto výrobců zbývá ověřit reálná zařízení a hlasy.
+AAD excludes recognised screen readers, speech engines and voice data even during bulk operations. In addition to package name and capability checks, AAD explicitly protects [Huawei ScreenReader](https://consumer.huawei.com/en/sustainability/information-accessibility/) under `com.bjbyhd.screenreader_huawei`, even when the device omits that service from its response. AAD rechecks package declarations and protected services before each recovery command. If the app cannot be verified, it skips the app and keeps the entry. Failure of a required safety check stops further changes.
 
-## Opravy ve verzi 1.1.1
+AAD was developed for broad coverage across manufacturers, from vendor apps to partner games, advertising services and preinstalled office tools. An entry in a database is insufficient on its own. Simulations include Huawei Android devices and the Xiaomi family. Testing with those manufacturers’ devices and voices is still pending.
 
-- Před odebráním i vypnutím každé položky se opakuje kontrola chráněných služeb a výchozích aplikací. Program zohlední i změnu výchozí hlasové syntézy během dávky. Kontroluje celý řádek stavu uživatele 0 včetně příznaků za údajem o povolení.
-- Načtení porovná seznam nainstalovaných aplikací se seznamy aktivních a vypnutých. Po zásahu se ověří stav konkrétního balíčku v těchto třech seznamech a připojení telefonu. Při rozporu se práce zastaví a záznam o rozpracované změně zůstane dostupný. Po dokončení souběžných aktualizací je vhodné telefon načíst znovu.
-- Duplicitní položky v přehledu obnovy zablokují zápis. Při chybě načtení obnovy zůstane zachován předchozí výběr.
-- Escape při odpočtu zachová zvolený řádek i zaškrtnutí. Alt+D upozorní na zahrnutí nezaškrtnutých položek. F5 nepřesouvá zaměření a protokol obsahuje verzi programu i přeložené názvy aplikací.
-- Při sestavení s testy se výstupní program nahradí až po úspěšném běhu kontrol.
+## Fixes in version 1.1.1
 
-## Změny ve verzi 1.1
+- AAD rechecks protected services and default apps before removing or disabling each app. It detects a change of speech engine during a batch. It checks the entire user 0 status line, including flags after the enabled field.
+- Scanning cross-checks the installed, enabled and disabled app lists. After each change, AAD verifies the affected app against all three lists and checks the phone connection. If the results disagree, AAD stops and preserves the pending recovery entry. Scan again after any concurrent updates have finished.
+- Duplicate recovery entries block changes. The previous selection is preserved if Recovery fails to load.
+- Pressing Escape during the countdown preserves the current row and checkboxes. Alt+D warns when unchecked apps are included. F5 leaves focus in place. The report includes the AAD version and localised app names.
+- When building with tests, the output executables are replaced only after both editions pass.
 
-Po načtení telefonu program zvolí postup podle hodnoty `ro.build.version.sdk`. Před každým zásahem znovu ověří připojení, uživatele a verzi systému. Při změně verze vyžaduje nové načtení přes Alt+N. Číslo verze není součástí klíče pro obnovu. Verze 1.1 přečte původní záznamy verze 1.0 i po aktualizaci telefonu.
+## Changes in version 1.1
 
-- Od [Androidu 17, API 37](https://developer.android.com/about/versions/17/setup-sdk) používá AAD rovnou `pm disable-user --user 0`. Respektuje tak [omezení odebrání systémové aplikace pro jednotlivého uživatele v Androidu 17](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r1/services/core/java/com/android/server/pm/PackageManagerShellCommand.java#2291). Pokud výrobce vypnutí odmítne a lze ověřit, že aplikace zůstala aktivní, program to zaznamená a pokračuje další položkou.
-- Android 9 až 16, API 28 až 36, zachovává odebrání systémové aplikace přes `pm uninstall -k --user 0`. Při odmítnutí lze po nové bezpečnostní kontrole použít vypnutí, pokud tomu nebrání zásady telefonu. Běžné partnerské nabídky bez systémové kopie se jen vypínají. U ověřených, nikdy nespouštěných předinstalovaných APK z oddílu výrobce může AAD zkusit odebrání s kontrolou verze.
-- F1 obsahuje oba postupy. V režimu vypínání se upraví názvy tlačítek, přístupný název seznamu, hlášení pro NVDA, podrobnosti na F2 a souhrn výsledků. Alt+V zpracuje zaškrtnuté, Alt+D všechny doporučené a Alt+O otevře obnovu.
+AAD reads `ro.build.version.sdk` to choose the action. It checks the connection, user and Android version again before changes. If the OS version changes, press Alt+N to scan again. The recovery key excludes the version number so AAD can read version 1.0 records after an Android update.
 
-## Sestavení
+- On [Android 17, API 37](https://developer.android.com/about/versions/17/setup-sdk) and later, AAD goes directly to `pm disable-user --user 0` to respect [Android 17 restrictions on per-user system app removal](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r1/services/core/java/com/android/server/pm/PackageManagerShellCommand.java#2291). If the manufacturer refuses to disable an app and AAD can verify it remains enabled, AAD records the result and moves on.
+- On Android 9 to 16, API 28 to 36, AAD requests per-user removal of system apps with `pm uninstall -k --user 0`. After a refusal, AAD can try disabling the app after another safety check if device policy permits. Most partner apps without a system copy are disabled only. AAD may remove verified, never-launched factory APKs after checking the exact version.
+- F1 covers both modes. Button labels, the accessible list name, NVDA notifications, F2 details and the summary reflect the action. Alt+V processes checked apps, Alt+D processes all recommended apps, and Alt+O opens Recovery.
 
-V kořeni tohoto balíčku na Windows spusťte v PowerShellu příkaz `./build.ps1 -Test`. Používá překladač csc z .NET Frameworku a systémové knihovny. Sestavení je offline. Výsledkem je české vydání v `dist/cs/AAD.exe` a anglické v `dist/en/AAD.exe`. V adresářích `build/cs` a `build/en` jsou pomocné testy a ukázka `Demo.exe` pro klávesnicovou kontrolu bez telefonu. Ukázka používá simulovaný seznam.
+## Building and testing
 
-- Základních 362 kontrol v každém jazyce probíhá bez připojení k telefonu nebo k internetu. Ukázka rozhraní simuluje Android 16. Testy rozhraní vykonávají kód okna a kontrolují jeho stav. Skutečnou řeč odečítače je třeba posoudit poslechem.
-- Všech 365 kontrol pro každé vydání spustí `./build.ps1 -Test -ToolsZip C:\cesta\platform-tools_r37.0.3-win.zip` po samostatném získání odpovídajícího archivu od Googlu. Tři doplňkové kontroly ověří lokální instalaci, verzi ADB a odmítnutí změněné kopie. Pracují v samostatných testovacích složkách.
-- Schválený Google SDK Platform-Tools se při prvním použití stáhne zvlášť do místního profilu. Distribuce neobsahuje adb.exe ani fastboot.exe. Vybraná verze, zdroj HTTPS, SHA-256 archivu a povolené soubory s jednotlivými SHA-256 jsou v src/Tools.cs a data/google.hash. Ověření archivu probíhá před rozbalením. Licenční text pochází z repozitáře Android SDK. [Stažení a licenční podmínky](https://developer.android.com/tools/releases/platform-tools)
-- Sestavení s parametrem `-Test` uloží výsledky do `build/cs/tests.txt` a `build/en/tests.txt`. Navíc porovná seznamy všech doporučitelných balíčků a zkusí obnovu změn z české verze v anglické a opačně. Testy ověřují odesílané příkazy, stav po změně, obnovu včetně záznamů verze 1.0, názvy ovládacích prvků a hlášení. Simulace hlavního seznamu na API 37 obsahuje 361 kandidátů. Tři z nich simulují chráněný odečítač, hlasovou syntézu a hlasová data. Zbývajících 358 se při testu vypne a znovu obnoví. Rozšířený výběr se ověřuje samostatně simulací všech 1 935 kandidátů, včetně náhrady tří z nich chráněnými službami a daty. Zbývá ověřit skutečné přiřazení ovladače a poslech přes NVDA.
+From the source archive root on Windows, run `./build.ps1 -Test` in PowerShell. The offline build uses the .NET Framework C# compiler and system libraries. The Czech edition is written to `dist/cs/AAD.exe` and the English edition to `dist/en/AAD.exe`. Each corresponding folder in `build` contains the test program and a keyboard demo called `Demo.exe` with a simulated phone.
 
-## Databáze
+- Each edition has 362 checks that run without internet access or a phone. The demo simulates Android 16. UI tests exercise the form and inspect its state. Actual screen reader speech requires listening.
+- To run all 365 checks for each edition, obtain the matching Google archive separately and run `./build.ps1 -Test -ToolsZip C:\path\platform-tools_r37.0.3-win.zip`. Three extra checks verify local installation, the actual ADB version and rejection of a modified copy in isolated test folders.
+- With permission, AAD downloads Google SDK Platform-Tools into the current user's local profile on first use. Neither adb.exe nor fastboot.exe is redistributed. The pinned release, HTTPS source, archive SHA-256 and individual file hashes are in src/Tools.cs and data/google.hash. AAD verifies the archive before extraction. Licence text comes from the Android SDK repository. See [Google downloads and terms](https://developer.android.com/tools/releases/platform-tools).
+- Running the build with `-Test` saves the results in `build/cs/tests.txt` and `build/en/tests.txt`. The build also compares eligible packages across editions and tests recovery in both directions. Tests cover commands, verified state changes, version 1.0 recovery, labels and notifications. The main list simulation on API 37 includes 361 candidates. Three stand in for a screen reader, a speech engine and speech data. The remaining 358 are disabled and restored in the simulation. A separate simulation checks all 1,935 review candidates, including a scenario where three provide protected services or voice data. Installing a physical USB driver and listening to NVDA remain pending.
 
-Balíček obsahuje nezměněné verze dat k těmto revizím. Databáze mají společný původ a částečně se překrývají. Počty se nesčítají.
+## Databases
 
-- [UAD-ng](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/tree/61fda8ba7b07aff0fb1351e705455ae3961fb868) od Universal Debloater Alliance a přispěvatelů. Soubor resources/assets/uad_lists.json je v data/uad_lists.json. Licence GNU GPL v3 v LICENSE.
-- [Android Debloat List](https://github.com/MuntashirAkon/android-debloat-list/tree/10c82498154523d29ba0f268e4ab8316ab19c16b) od Muntashir Al-Islama a přispěvatelů. Pět seznamů v data/adl. Licence GNU AGPL v3 nebo novější v data/adl/COPYING.
-- Soubor `data/rules.txt` doplňuje popisky, ověřená výchozí doporučení a identifikátory dalších titulů. Kandidáty poskytuje celé sjednocení databází. K názvům slouží soubory `lang/cs/names.txt` a `lang/en/names.txt`. Ovládací prvky a hlášení jsou v souborech `Ui.cs` ve stejných podsložkách. Znak plus připouští doplňkové tituly ověřené na Google Play i při chybějícím záznamu UAD. Odkaz na daný titul vznikne dosazením balíčku do https://play.google.com/store/apps/details?id=ID_BALICKU. Výslovný zákaz v kterékoli databázi má přednost. Pravidla se aktualizují novým sestavením. Stažený nový seznam sám o sobě nemůže přidat titul do hromadného čištění.
-- Kontroly původu používají [INSTALL_REASON_DEVICE_SETUP](https://developer.android.com/reference/android/content/pm/PackageManager#INSTALL_REASON_DEVICE_SETUP). Instalační důvod nebo označení výrobce nemusí být dostupné u všech ROM. Samotné jméno obchodu nebo substring názvu aplikace nepostačí.
-- Program je pod licencí GPL v3. Součást Android Debloat List má vlastní licenci uvedenou výše. Při dalším předání přiložte i kompletní zdrojový balíček.
+The source archive contains unmodified copies from the revisions below. They have a common origin and overlap, so their counts cannot be added.
 
-## Bezpečnost a zásahy
+- [UAD-ng](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/tree/61fda8ba7b07aff0fb1351e705455ae3961fb868) by Universal Debloater Alliance and contributors. The file resources/assets/uad_lists.json is included as data/uad_lists.json. GNU GPL v3 is included in LICENSE.
+- [Android Debloat List](https://github.com/MuntashirAkon/android-debloat-list/tree/10c82498154523d29ba0f268e4ab8316ab19c16b) by Muntashir Al-Islam and contributors. Five lists are included in data/adl. GNU AGPL v3 or later is included in data/adl/COPYING.
+- The complete database union supplies candidates. Specific labels and reviewed defaults are in `data/rules.txt`. Labels are in `lang/cs/names.txt` and `lang/en/names.txt`, with controls and messages in each folder's `Ui.cs`. A plus sign permits supplementary Google Play titles missing from UAD. For a store listing, substitute the ID into https://play.google.com/store/apps/details?id=PACKAGE_ID. An explicit veto in either database takes precedence. Rules are updated in a new build. A downloaded list alone cannot add an app to a batch.
+- Source checks use [INSTALL_REASON_DEVICE_SETUP](https://developer.android.com/reference/android/content/pm/PackageManager#INSTALL_REASON_DEVICE_SETUP). Installer reason and manufacturer flags may be unavailable on some firmware. The store name or part of an app's name is insufficient on its own.
+- AAD is provided under GPL v3. Android Debloat List has the separate licence described above. Include the complete corresponding source archive when redistributing AAD.
 
-Služby zpřístupnění, hlasové syntézy a datové aktivity jsou zjišťovány přes správce balíčků. Dále se kontrolují výchozí role, zabezpečená nastavení, UID a popis konkrétního balíčku. Při chybě povinného čtení se změny zastaví. Činnost je omezena na jediný ověřený telefon přes USB nebo Wi-Fi a uživatele 0. Před zápisem se znovu provede kontrola. Příkazy se sestavují výhradně z přesně povolených identifikátorů. Nedochází k automatickému odemykání bootloaderu, změnám zabezpečení ani restartům.
+## Safety and recovery
 
-Před každou změnou se uloží záznam do `%LOCALAPPDATA%\AAD\obnova`. Pokud už existuje původní složka `%LOCALAPPDATA%\AndroidCisticka`, obě verze nadále používají její nástroje a podsložku `obnova`. Výsledek se ověří dalším načtením stavu. Obnova používá pro původní systémovou kopii `cmd package install-existing --user 0` a pro vypnutou aplikaci podle původního stavu `pm default-state --user 0` nebo `pm enable --user 0`. Záznam neobsahuje zálohu APK ani dat. Po továrním obnovení zařízení původní záznamy nepoužívejte.
+AAD checks accessibility services, speech engines and speech data activities through Android's package manager. It also checks default roles, secure settings, UIDs and individual package declarations. If required information is unavailable, AAD stops making changes. It operates on one verified phone via USB or Wi-Fi and user 0 only. Checks are repeated before writing. Commands only use explicitly allowed package identifiers. AAD does not unlock the bootloader, change security settings or initiate restarts.
 
-Správce ovladačů používá Windows Update pro jedno chybějící rozhraní USB s kódem 28, konkrétní shodou ID a souhlasem uživatele. Dostupnost ovladačů závisí na výrobci a Windows Update. [Postup pro ovladače OEM](https://developer.android.com/studio/run/oem-usb)
+Each change is recorded before it starts under `%LOCALAPPDATA%\AAD\obnova`. If the older `%LOCALAPPDATA%\AndroidCisticka` folder exists, both editions continue using its tools and its `obnova` subfolder. AAD reads the app state again to verify changes. Recovery uses `cmd package install-existing --user 0` for a system copy and either `pm default-state --user 0` or `pm enable --user 0` to restore the previous enabled state. The record contains no APK or app data backup. Do not reuse records after a factory reset.
+
+The driver assistant uses Windows Update for one missing USB interface with error code 28, an exact hardware ID match and user consent. Driver availability depends on the manufacturer and Windows Update. See the [OEM USB driver guide](https://developer.android.com/studio/run/oem-usb).

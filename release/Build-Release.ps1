@@ -11,7 +11,7 @@ $clean = Join-Path $run 'source'
 New-Item -ItemType Directory -Path $run | Out-Null
 Write-Output "Staging $run"
 $manifest = @(
-    'LICENSE','build.ps1','README.md','README.en.md'
+    'LICENSE','build.ps1','README.md','README.cs.md'
     'data/app.manifest','data/google.hash','data/help.en.txt','data/navod.txt'
     'data/rules.txt','data/sdk-license.txt','data/uad_lists.json'
     'data/adl/aosp.json','data/adl/carrier.json','data/adl/COPYING'

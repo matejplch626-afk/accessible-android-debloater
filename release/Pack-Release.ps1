@@ -90,7 +90,7 @@ if ($assets.Count -ne 2 -or 'AAD-CS.zip' -cnotin $assets -or 'AAD-EN.zip' -cnoti
 $baseUrl = 'https://github.com/matejplch626-afk/accessible-android-debloater/releases/latest/download/'
 foreach ($lang in 'CS','EN') {
     $expectedLink = $baseUrl + 'AAD-' + $lang + '.zip'
-    foreach ($readme in 'README.md','README.en.md') {
+    foreach ($readme in 'README.md','README.cs.md') {
         if (![IO.File]::ReadAllText((Join-Path $src $readme)).Contains($expectedLink)) {throw "Stable link missing in $readme"}
     }
 }
