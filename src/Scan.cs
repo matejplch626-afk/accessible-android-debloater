@@ -16,6 +16,8 @@ internal sealed partial class Catalog {
     // Labels for display never grant permission to act on a package.
     readonly Dictionary<string,string> display=new Dictionary<string,string>(StringComparer.Ordinal);
     public string Display(string p) {
+        string watch=WatchGuard.Name(p);
+        if(watch!=null)return watch;
         string v;
         if(Names.TryGetValue(p,out v)||display.TryGetValue(p,out v))return v;
         return p;
@@ -36,7 +38,7 @@ internal sealed partial class Catalog {
         "com.heytap.speechassist","com.coloros.speechassist","com.miui.voiceassist",
         "com.huawei.hiassistantoversea","com.huawei.vassistant","com.samsung.android.bixby.agent",
         "com.transsion.aivoiceassistant","com.zte.assistant","com.vivo.assistant",
-        "com.google.android.apps.bard","com.onyx.aiassistant",
+        "com.hihonor.assistant","com.google.android.apps.bard","com.onyx.aiassistant",
         "com.google.android.apps.assistant","com.google.android.apps.googleassistant"
     };
     public static bool Assistant(string p){return assistants.Contains(p);}
@@ -94,15 +96,17 @@ internal sealed partial class Catalog {
             .ToDictionary(fields=>fields[0],fields=>fields[1],StringComparer.Ordinal);
         var reviewed=new Dictionary<string,string>(StringComparer.Ordinal);
         var play=new HashSet<string>(StringComparer.Ordinal);
+        var manualOnly=new HashSet<string>(StringComparer.Ordinal);
         foreach(var line in Files.Load("rules").Lines()){
             if(line.StartsWith("#"))continue;
             string[] row=line.Split('|');
             string label;
-            if(!names.TryGetValue(row[0].TrimStart('+'),out label)||String.IsNullOrWhiteSpace(label))
+            if(!names.TryGetValue(row[0].TrimStart('+','?'),out label)||String.IsNullOrWhiteSpace(label))
                 throw new InvalidDataException(Ui.DatabaseMissing);
             foreach(string p in row[1].Split(' ')){
                 reviewed.Add(p,label);
                 if(row[0].StartsWith("+"))play.Add(p);
+                if(row[0].StartsWith("?"))manualOnly.Add(p);
             }
         }
         // Rules supply translations and reviewed defaults, never the outer loop.
@@ -110,6 +114,7 @@ internal sealed partial class Catalog {
         ids.UnionWith(secondary.Keys);
         DistinctIds=ids.Count;
         ids.UnionWith(play);
+        ids.UnionWith(manualOnly);
         ids.UnionWith(RealmePreloads.Games.Keys);
         WithSupplements=ids.Count;
         foreach(string p in ids){
@@ -119,14 +124,15 @@ internal sealed partial class Catalog {
             if(names.TryGetValue(p,out caption)||reviewed.TryGetValue(p,out caption))display[p]=caption;
             else if(adl&&Label(p,a)==a.label)display[p]=a.label;
             if(Banned(p)||p.Length>255)continue;
+            bool keyboard=p==MicrosoftApps.Keyboard&&u&&e.removal=="Advanced"&&adl&&a.removal=="replace";
             bool optional=OemPreloads.OptionalMedia(p)&&u&&e.removal=="Advanced"&&(!adl||a.removal=="replace"||a.removal=="delete");
             bool theme=OemPreloads.Theme(p)&&u&&e.removal=="Advanced"&&adl&&a.removal=="caution"&&p=="com.samsung.android.themestore";
             bool video=p==RealmePreloads.Video&&u&&e.removal=="Recommended"&&adl&&a.removal=="replace"&&
                 a.warning=="Using inbuilt screen recorder you won't be able to open the recorded video from the notification view.";
-            if(u&&((e.removal!="Recommended"&&!optional&&!theme)||e.neededBy==null||e.neededBy.Length!=0))continue;
+            if(u&&((e.removal!="Recommended"&&!optional&&!theme&&!keyboard)||e.neededBy==null||e.neededBy.Length!=0))continue;
             if(adl&&((a.removal!="delete"&&a.removal!="replace"&&!theme)||(a.required_by!=null&&a.required_by.Length!=0)||
-                (!String.IsNullOrEmpty(a.warning)&&!video&&p!="com.aura.oobe.samsung"&&p!="com.aura.oobe.samsung.gl")))continue;
-            if(!u&&!adl&&!play.Contains(p)&&!RealmePreloads.LocalOnly(p))continue;
+                (!String.IsNullOrEmpty(a.warning)&&!keyboard&&!video&&p!="com.aura.oobe.samsung"&&p!="com.aura.oobe.samsung.gl")))continue;
+            if(!u&&!adl&&!manualOnly.Contains(p)&&!play.Contains(p)&&!RealmePreloads.LocalOnly(p))continue;
             string label;
             bool manual=reviewed.TryGetValue(p,out label);
             if(RealmePreloads.LocalOnly(p))manual=names.TryGetValue(p,out label);
@@ -136,12 +142,12 @@ internal sealed partial class Catalog {
             var description=(u?e.description:"")+" "+(adl?a.label+" "+a.description:"");
             if(!manual&&(assistiveText.IsMatch(description)||sensitiveText.IsMatch(description)))continue;
             if(browser)Browsers.Add(p);
-            if(theme||RealmePreloads.Media(p)||assistant||(!manual&&!browser&&!Promotion(p)))ReviewOnly.Add(p);
+            if(manualOnly.Contains(p)||p=="com.google.android.apps.youtube.music"||p==ManualRules.GamePanel||theme||RealmePreloads.Media(p)||assistant||(!manual&&!browser&&!Promotion(p)))ReviewOnly.Add(p);
             if(adl&&a.removal=="replace")Optional.Add(p);
             if(names.ContainsKey(p))label=names[p];
             else if(!manual)label=Promotion(p)?Ui.Promotion:Label(p,a);
             Names.Add(p,label);
-            Origin[p]=RealmePreloads.LocalOnly(p)?Ui.RealmeOrigin:(u?Ui.UadOrigin:adl?Ui.AdlOnly+a.removal:Ui.PlayOrigin)+
+            Origin[p]=manualOnly.Contains(p)&&!u&&!adl?Ui.LocalReview:RealmePreloads.LocalOnly(p)?Ui.RealmeOrigin:(u?Ui.UadOrigin+e.removal:adl?Ui.AdlOnly+a.removal:Ui.PlayOrigin)+
                 (u&&adl?Ui.AdlOrigin+a.removal:"")+".";
         }
         if(Total<1000||Names.Count<100)throw new InvalidDataException(Ui.DatabaseMissing);
@@ -161,7 +167,7 @@ internal sealed partial class Catalog {
     }
 }
 internal sealed class Phone {
-    public string Serial,Transport,Label,Key,NetworkId;
+    public string Serial,Transport,Label,Key,NetworkId,Make;
     public int ApiLevel;
     public bool IsXiaomi,IsRealme;
     // Android 17 restricts per-user removal of system packages to root.
@@ -169,14 +175,20 @@ internal sealed class Phone {
     public bool Same(Phone b){return b!=null&&NetworkId==b.NetworkId&&Serial==b.Serial&&Transport==b.Transport&&Key==b.Key&&ApiLevel==b.ApiLevel;}
     public string Prefix {get{return "-t "+Transport+" shell ";}}
 }
-internal sealed class Scan {
+internal sealed partial class Scan {
     public Phone Device;
+    public bool PictorialOffHint;
+    internal readonly HashSet<string> Companions=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    internal bool Accessory(string p){return WatchGuard.Known(p)||Companions.Contains(p);}
     public HashSet<string> SystemApps,Disabled,Protected;
     public HashSet<string> SystemCopies=new HashSet<string>(StringComparer.Ordinal);
     public Dictionary<string,string> Provisioned=new Dictionary<string,string>();
     public Dictionary<string,int> Installed;
     public List<string> Offered;
     public readonly List<string> Review=new List<string>();
+    internal readonly List<string> Microsoft=new List<string>();
+    internal readonly HashSet<string> MicrosoftChoices=new HashSet<string>(StringComparer.Ordinal);
+    internal readonly Dictionary<string,string> MicrosoftInfo=new Dictionary<string,string>(StringComparer.Ordinal);
     public readonly List<string> Findings=new List<string>();
     public bool RealmeSource(string p,string prefix){
         string origin;
@@ -186,11 +198,52 @@ internal sealed class Scan {
     public bool Game(string p){return RealmeSource(p,RealmePreloads.Game);}
     public bool Partner(string p){return RealmeSource(p,RealmePreloads.Partner);}
     public bool FactoryApk(string p){return Partner(p)||Game(p);}
-    public bool NeedsReview(Catalog db,string p){return db.ReviewOnly.Contains(p)||RealmeSource(p,RealmePreloads.Other);}
-    public bool Available(string p){return Offer(p)||Review.Contains(p);}
+    public bool NeedsReview(Catalog db,string p){return Disabled.Contains(p)||db.ReviewOnly.Contains(p)||RealmeSource(p,RealmePreloads.Other);}
+    public bool Available(string p){return Offer(p)||Review.Contains(p)||MicrosoftChoices.Contains(p);}
     public bool Offer(string p){return Offered.Contains(p);}
     public bool Active(string p){return Installed.ContainsKey(p)&&!Disabled.Contains(p);}
-    public bool DisableOnly(string p){return Device.DisableOnly||Review.Contains(p)||XiaomiAds.IsService(p)||(!SystemApps.Contains(p)&&!FactoryApk(p));}
+    // An application disabled explicitly by a user may be removed without starting it.
+    internal readonly Dictionary<string,string> Versions=new Dictionary<string,string>();
+    internal bool DisabledCandidate(string p){
+        return Disabled.Contains(p)&&!Device.DisableOnly&&!AdCenter.IsService(p)&&
+            (SystemApps.Contains(p)?SystemCopies.Contains(p):Provisioned.ContainsKey(p)||MicrosoftApps.Matches(p));
+    }
+    internal static string ExactVersion(string dump){
+        var m=Regex.Matches(dump,@"(?m)^[ \t]*versionCode=([1-9][0-9]{0,17})(?:[ \t]|\r?$)");
+        return m.Count==1?m[0].Groups[1].Value:null;
+    }
+    internal bool ManualEvidence(string p,string dump){
+        if(!Device.DisableOnly)RecordErasure(p,dump);
+        if(!SystemApps.Contains(p)&&!Device.DisableOnly){
+            string v=ExactVersion(dump);
+            if(v!=null)Versions[p]=v;
+            else if(Disabled.Contains(p))return false;
+        }
+        return true;
+    }
+    internal string ManualInfo(string p){
+        if(!CanRemoveSelected(p))return Ui.ManualOff;
+        return (Disabled.Contains(p)?Ui.DisabledRemove:SystemApps.Contains(p)?Ui.ManualBoth:Ui.ManualNoCopy)+
+            (SystemApps.Contains(p)?"":" "+Ui.NoCopyWarning);
+    }
+    internal bool SameRemoval(Scan live,string p){
+        return CanRemoveSelected(p)&&live.CanRemoveSelected(p)&&Installed[p]==live.Installed[p]&&
+            Active(p)==live.Active(p)&&SystemApps.Contains(p)==live.SystemApps.Contains(p)&&
+            (SystemApps.Contains(p)||Versions[p]==live.Versions[p])&&
+            Provisioned.ContainsKey(p)==live.Provisioned.ContainsKey(p)&&
+            (!Provisioned.ContainsKey(p)||Provisioned[p]==live.Provisioned[p]);
+    }
+    internal bool CanRemoveSelected(string p){
+        return !Device.DisableOnly && Available(p) &&
+            !Protected.Contains(p)&&!Accessory(p)&&!Catalog.Banned(p)&&!AdCenter.IsService(p)&&
+            Installed.ContainsKey(p)&&(SystemApps.Contains(p)?SystemCopies.Contains(p):
+                (Provisioned.ContainsKey(p)||MicrosoftApps.Matches(p))&&Versions.ContainsKey(p));
+    }
+    public bool DisableOnly(string p){
+        if(MicrosoftApps.Matches(p)||Review.Contains(p))return !CanRemoveSelected(p);
+        return Device.DisableOnly||AdCenter.IsService(p)||(!SystemApps.Contains(p)&&!FactoryApk(p));
+    }
+    public bool DefaultDisable(string p){return Review.Contains(p)||MicrosoftChoices.Contains(p)||DisableOnly(p);}
 }
 internal sealed partial class Engine {
     readonly IAdb adb;
@@ -238,6 +291,7 @@ internal sealed partial class Engine {
         if(Shell(d,"getprop sys.boot_completed")!="1"||Shell(d,"settings --user 0 get secure user_setup_complete")!="1")
             throw new PhoneError(Ui.FinishSetup);
         string make=Shell(d,"getprop ro.product.manufacturer").SubstringSafe(40);
+        d.Make=make.ToLowerInvariant();
         d.IsXiaomi=XiaomiAds.Manufacturer(make);
         d.IsRealme=String.Equals(make,"realme",StringComparison.OrdinalIgnoreCase);
         string model=Shell(d,"getprop ro.product.model").SubstringSafe(64);
@@ -309,6 +363,12 @@ internal sealed partial class Engine {
                     if(!OemPreloads.OptionalListener(p)||!InactiveListener(enabled,p)||
                         (p==RealmePreloads.Theme&&services.Lines().Any(l=>l.StartsWith(p+"/",StringComparison.Ordinal)&&l!=p+"/"+RealmePreloads.ThemeListener)))locked.Add(p);
                 }
+            }else if(action=="android.accessibilityservice.AccessibilityService"||action=="android.view.InputMethod"){
+                // Only known, non-reader components can qualify. Active services remain locked below.
+                var providers=new HashSet<string>(StringComparer.Ordinal);
+                ParseComponents(providers,services,"No services found");
+                foreach(var id in providers)
+                    if(!ManualRules.IsOptionalService(action,id,services))locked.Add(id);
             }else ParseComponents(locked,services,"No services found");
         }
         foreach(string action in new[]{"android.speech.tts.engine.INSTALL_TTS_DATA","android.speech.tts.engine.CHECK_TTS_DATA","android.speech.tts.engine.GET_SAMPLE_TEXT"}){
@@ -376,19 +436,33 @@ internal sealed partial class Engine {
         s.SystemCopies=new HashSet<string>(List(d,"-s -u ").Keys,StringComparer.Ordinal);
         progress(Ui.CheckingSpeech);
         s.Protected=Safety(d,ct);
+        // Read service components only. No Bluetooth addresses, paired device names or account data.
+        // A generic companion is only a hint to check for an actual watch profile.
+        var companions=OptionalRead(d,"cmd package query-services --components --query-flags 512 --user 0 -a "+WatchGuard.CompanionAction);
+        foreach(string row in companions.Lines()){
+            string p=ComponentPackage(row);
+            ct.ThrowIfCancellationRequested();
+            if(p.Length>0&&s.Installed.ContainsKey(p)&&!s.Accessory(p)&&
+                WatchGuard.Declared(OptionalRead(d,"dumpsys package "+p)))s.Companions.Add(p);
+        }
         var shared=new HashSet<int>(s.Installed.Values.GroupBy(uid=>uid).Where(g=>g.Count()>1).Select(g=>g.Key));
         progress(Ui.Comparing);
         s.Provisioned=Partners(d,s.SystemApps,ct);
-        s.Offered=Db.Names.Keys.Where(p=>!Db.Withheld.Contains(p)&&(s.SystemApps.Contains(p)||s.Provisioned.ContainsKey(p))&&s.Active(p)&&!s.Protected.Contains(p)&&
+        s.Offered=Db.Names.Keys.Where(p=>!Db.Withheld.Contains(p)&&(s.SystemApps.Contains(p)||s.Provisioned.ContainsKey(p))&&(s.Active(p)||s.DisabledCandidate(p))&&!s.Protected.Contains(p)&&
               (!RealmePreloads.LocalOnly(p)||s.Game(p)||s.RealmeSource(p,RealmePreloads.Other))&&
-            (!XiaomiAds.IsService(p)||XiaomiAds.Supported(s,p))&&
-            !Catalog.Banned(p)&&s.Installed[p]>=10000&&s.Installed[p]<100000&&!shared.Contains(s.Installed[p]))
+            (!AdCenter.IsService(p)||AdCenter.Supported(s,p))&&
+            !MicrosoftApps.Matches(p)&&!s.Accessory(p)&&!Catalog.Banned(p)&&s.Installed[p]>=10000&&s.Installed[p]<100000&&!shared.Contains(s.Installed[p]))
             .OrderBy(p=>Db.Names[p]).ThenBy(p=>p).ToList();
-        foreach(var service in XiaomiAds.Targets(s)){
+        foreach(var service in AdCenter.Targets(s)){
             ct.ThrowIfCancellationRequested();
             if(Before(s,service)==null)s.Offered.Remove(service);
         }
         Expand(s,ct);
+        InspectMicrosoft(s,shared,ct);
+        InspectErasure(s,ct);
+        // A vendor hint, never a package state or an instruction to modify the setting.
+        if(d.IsRealme&&s.SystemApps.Contains(RealmePreloads.Magazine)&&s.Active(RealmePreloads.Magazine))
+            s.PictorialOffHint=OptionalRead(d,"settings --user 0 get system pictorial_enable")=="0";
         ct.ThrowIfCancellationRequested();Check(d);
         return s;
     }

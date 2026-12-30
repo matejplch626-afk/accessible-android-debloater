@@ -6,15 +6,17 @@ const root = path.resolve(process.argv[2]);
 const css = fs.readFileSync(path.join(__dirname,'guide.css'),'utf8');
 const read = file => fs.readFileSync(path.join(root,file),'utf8').trim().split(/\r?\n/);
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const keys = s => esc(s).replace(/\b((?:Alt|Ctrl)\+(?:F4|[A-Z])|F[1-6]|Escape)\b/g,'<kbd>$1</kbd>');
+// Keep punctuation beside the preceding word for continuous reading in NVDA.
+// A shortcut before punctuation stays plain text, so copying it still works.
+const keys = s => esc(s).replace(/\b((?:Alt|Ctrl)\+(?:F4|[A-Z])|F[1-6]|Escape)\b(?![.,])/g,'<kbd>$1</kbd>');
 for(const lang of ['cs','en']){
  const cs = lang === 'cs';
  const t = (a,b) => cs?a:b;
  const [product,guide,by,...lines] = read(t('data/navod.txt','data/help.en.txt'));
  const blocks = lines.join('\n').split(/\n\n/);
- const [requirements,quick,inventory,updates,applyData,rollback,tools,wifi,connectWifi,what,a17,a9,denied,connection,conflict,origins,appInfo,partners,theme,media,games,instant,stubs,report,market,meta,browser,review,scope,criteria,protectedServices,caveats,after,ads,adsSteps,adPackages,adOptions,protection,recovery,limits,driver,profile,sources] = blocks;
- assert.equal(blocks.length,43);
- assert.equal(product,'Accessible Android Debloater 1.5.0');
+ const [requirements,quick,inventory,updates,applyData,rollback,tools,wifi,connectWifi,what,a17,a9,denied,returnAdvice,returnExample,erase,eraseSteps,eraseScope,eraseTest,connection,conflict,origins,appInfo,partners,theme,media,games,instant,stubs,report,market,meta,browser,review,msIntro,msInfo,msSteps,msCaution,scope,criteria,protectedServices,caveats,after,ads,adsSteps,adPackages,motorola,samsung,colorVivo,channels,xiaomi,adOptions,protection,watches,watchExamples,watchTip,recovery,limits,driver,profile,sources] = blocks;
+ assert.equal(blocks.length,61);
+ assert.equal(product,'Accessible Android Debloater 1.6.0');
  assert(by.includes(t('Matěj Plch a Codex','Matej Plch and Codex')));
  const text = s=>s.split('\n').at(-1);
  const p = (...ps)=>ps.map(v=>'<p>'+keys(text(v).trim())+'</p>').join('\n');
@@ -31,7 +33,7 @@ for(const lang of ['cs','en']){
   ['Alt+N','Najít bloatware bez změn','Scan for bloatware without changing apps'],
   ['Alt+A','Zobrazit všechny aplikace včetně vypnutých','Browse all apps including disabled apps'],
   ['Ctrl+F','Přejít na hledání v přehledu všech aplikací','Search in All apps'],
-  ['Alt+Y','Pouze vypínat, pokud je možné i odebrání','Disable only when removal is available'],
+  ['Alt+Y','Pouze vypínat v hlavním seznamu','Limit the main list to disabling'],
   ['Alt+B','Zkontrolovat databáze nebo vrátit předchozí sadu','Check databases or return to the previous set'],
   ['Alt+W','Otevřít Wi-Fi a nástroje ADB','Open Wi-Fi and ADB options'],
   ['Alt+L','Přejít do seznamu','Move to the app list'],
@@ -46,34 +48,42 @@ for(const lang of ['cs','en']){
   ['F5','Zopakovat stav bez přesunu kurzoru','Repeat status without moving focus'],
   ['Alt+P','Přečíst výsledek poslední dávky','Read the last batch report'],
   ['Alt+O','Otevřít nebo zavřít obnovu','Open or close Recovery'],
-  ['Alt+R','Prohlédnout další aplikace k jednotlivému vypnutí nebo se vrátit','Review more apps for individual disabling or return'],
+  ['Alt+E','Požádat o odebrání zaškrtnutých aplikací bez náhradního vypnutí','Request removal of checked apps without falling back to disabling'],
+  ['Alt+J','Odebrat zaškrtnuté aplikace včetně místních dat po potvrzení','Remove checked apps and delete local data after confirmation'],
+  ['Alt+R','Otevřít rozšířený výběr nebo se vrátit','Review more apps or return'],
+  ['Alt+M','Otevřít volitelné aplikace Microsoftu nebo se vrátit','Open Optional Microsoft apps or return'],
   ['F6','Otevřít podrobnosti o aplikaci v telefonu, pokud je podporuje','Open app info on supported phones'],
   ['F4','Otevřít správu InstantWeb na podporovaném telefonu','Manage InstantWeb on supported phones'],
-  ['Alt+X','Otevřít nastavení reklam u podporovaných telefonů Xiaomi, Redmi a POCO','Review ads on supported Xiaomi, Redmi and POCO phones'],
+  ['Alt+X','Reklamy a doporučení na podporovaných telefonech','Ads and recommendations on supported phones'],
   ['Alt+U','Otevřít pomocníka ovladačů USB','Open the USB driver assistant'],
   ['F1','Otevřít nápovědu v AAD','Open help in AAD'],
   ['Alt+F4','Ukončit AAD po dokončení práce','Close AAD when it is idle']
  ];
- section('quickstart','Rychlý začátek s AAD 1.5.0','Getting started with AAD 1.5.0',p(quick,inventory));
+ section('quickstart','Rychlý začátek s AAD 1.6.0','Getting started with AAD 1.6.0',p(quick,inventory));
  section('databases','Aktualizace databází','Database updates',p(updates,applyData,rollback));
  section('wireless','Wi-Fi a vlastní ADB','Wi-Fi and existing ADB',p(tools,wifi,connectWifi));
  section('connect','První připojení přes USB','First USB connection',
   p(requirements)+p(t('Rozbalte celý stažený ZIP. AAD.exe se spouští přímo z rozbalené složky pod běžným účtem Windows.','Extract the downloaded ZIP. Run AAD.exe from the extracted folder with your regular Windows account.'))+ordered(steps.slice(0,3)));
  section('select','Jak vybrat a změnit aplikace','Choose and change apps',
   note('Alt+V zpracuje jen zaškrtnuté aplikace. Alt+D zahrne i ty, které jste v hlavním seznamu odškrtli.','Alt+V processes checked apps only. Alt+D also includes apps you unchecked in the main list.')+
-  p(caveats)+ordered(steps.slice(3))+h3('Další aplikace k jednotlivému vypnutí','Review more apps individually')+p(review));
+  p(caveats)+ordered(steps.slice(3))+h3('Další aplikace k ručnímu výběru','Review more apps individually')+p(review));
+ section('erase','Když se aplikace po restartu vrací','When an app returns after a restart',p(erase,eraseSteps)+h3('Koho se změna týká','Who is affected')+p(eraseScope)+h3('Výsledek zkoušky na telefonu HONOR','Test on an HONOR phone')+p(eraseTest));
+ section('microsoft','Volitelné aplikace Microsoftu','Optional Microsoft apps',p(msIntro,msInfo,msSteps,msCaution));
  section('keys','Přehled klávesových zkratek','Keyboard shortcuts',
   '<dl>'+shortcuts.map(([key,a,b])=>'<div><dt><kbd>'+esc(key)+'</kbd></dt><dd>'+esc(t(a,b))+'</dd></div>').join('\n')+'</dl>');
  section('recover','Obnova aplikací a dat','Recovery and its limits',
   p(recovery,limits)+note('Pokud původní instalační soubory v telefonu chybějí, Alt+O aplikaci nevrátí. Ruční změny z nastavení telefonu vraťte přímo v telefonu.','If the phone has no installation files left, Alt+O cannot bring the app back. Undo manual changes in the phone settings.')+p(after));
  section('voice','Ochrana odečítačů a hlasů','Screen reader and voice protection',p(protection,protectedServices));
- section('android','Odebrání a vypnutí podle verze Androidu','Removal and disabling by Android version',p(what,a9,a17,denied,appInfo));
+ section('watches','Ochrana chytrých hodinek a náramků','Protecting smartwatches and fitness trackers',p(watches,watchExamples,watchTip));
+ section('android','Odebrání a vypnutí podle verze Androidu','Removal and disabling by Android version',p(what,a9,a17,denied)+h3('Kdy dát přednost odebrání','When to choose removal')+p(returnAdvice,returnExample,appInfo));
  section('detection','Jak vznikají doporučení','How AAD makes recommendations',p(report,scope,criteria,origins));
  section('apps','Obchody, sociální sítě a další aplikace','Stores, social media and other apps',
   h3('Obchod výrobce a prohlížeč','Manufacturer store and browser')+p(market,browser)+h3('Facebook, Instagram a služby Meta','Facebook, Instagram and Meta services')+p(meta,stubs)+h3('Partnerské aplikace, motivy a multimédia','Partner apps, themes and media')+p(partners,theme,media));
  section('games','Hry a služba InstantWeb','Games and InstantWeb',
   p(games)+note('Potvrzení volby Zastavit v telefonu nenávratně vymaže související data rychlých aplikací.','Confirming Stop on the phone permanently deletes the associated quick app data.')+p(instant));
- section('ads','Reklamy na Xiaomi, Redmi a POCO','Ads on Xiaomi, Redmi and POCO',p(ads,adsSteps,adPackages)+h3('Další volby v telefonu','More settings on the phone')+p(adOptions));
+ section('ads','Reklamy a doporučení','Ads and recommendations',p(ads,adsSteps,adPackages)+
+  h3('Nastavení podle výrobce','Manufacturer settings')+p(motorola,samsung,colorVivo,xiaomi,adOptions)+
+  h3('Oznámení aplikací','App notifications')+p(channels));
  section('usb','Telefon se nezobrazuje nebo se kontrola zastavila','Phone not detected or scan interrupted',p(drivers,conflict));
  section('privacy','Ukončení práce a soukromí','Finishing up and privacy',p(end,profile));
  const refs = sources.split('\n');
@@ -93,7 +103,7 @@ for(const lang of ['cs','en']){
   return '<li><a href="'+esc(refs[n])+'">'+esc(t(a,b))+'</a></li>';
  }).join('\n');
  section('sources','Autoři, zdroje a licence','Authors, sources and licences',
-  p(by,t('Program je zdarma. Při dalším sdílení předejte celý ZIP včetně složky „Zdrojový kód a licence“. Obsahuje kompletní zdrojový kód AAD 1.5.0 pro oba jazyky a texty licencí.','AAD is free of charge. When sharing it, pass on the full ZIP including the “Source and licences” folder. It contains the complete AAD 1.5.0 source code for both editions and the licence texts.'),
+  p(by,t('Program je zdarma. Při dalším sdílení předejte celý ZIP včetně složky „Zdrojový kód a licence“. Obsahuje kompletní zdrojový kód AAD 1.6.0 pro oba jazyky a texty licencí.','AAD is free of charge. When sharing it, pass on the full ZIP including the “Source and licences” folder. It contains the complete AAD 1.6.0 source code for both editions and the licence texts.'),
     t('Kód AAD je pod licencí GNU GPL v3. Nástroje Google se stahují samostatně a platí pro ně podmínky Googlu.','AAD code is distributed under GNU GPL v3. Google tools are downloaded separately and are subject to Google’s terms.'),refs[1],refs[9])+
   h3('Další informace na webu','Further reading online')+'<ul>'+links+'</ul>');
  const toc = t('Obsah','Contents');
@@ -112,5 +122,8 @@ for(const lang of ['cs','en']){
   '</main><footer><p>'+esc(product)+' · '+esc(by)+'</p></footer></body></html>'
  ].join('\r\n');
  assert(!html.includes('undefined'));
+ assert(html.includes('<kbd>Alt+J</kbd>')&&html.includes('id="erase"'));
+ assert(!/<\/(?:a|strong|em|kbd|code|span)>[.,]/i.test(html));
+ assert(html.includes('<kbd>Alt+E</kbd>')&&html.includes('id="microsoft"')&&html.includes('<kbd>Alt+M</kbd>'));
  fs.writeFileSync(path.join(path.dirname(root),'guide.'+lang+'.html'),html,'utf8');
 }

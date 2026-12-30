@@ -15,9 +15,9 @@ internal sealed partial class Engine {
         var r=adb.Run(d.Prefix+arg);
         return r.Ok && r.Err.Length==0 ? r.Out : "";
     }
-    HashSet<string> Launchers(Phone d){
+    HashSet<string> Launchers(Phone d,bool includeDisabled=false){
         var apps=new HashSet<string>(StringComparer.Ordinal);
-        var data=OptionalRead(d,launcherQuery);
+        var data=OptionalRead(d,includeDisabled?launcherQuery.Replace("--user","--query-flags 512 --user"):launcherQuery);
         if(data.Length==0)return apps;
         try{ParseComponents(apps,data,"No activities found");}
         catch(PhoneError){apps.Clear();}
@@ -76,7 +76,7 @@ internal sealed partial class Engine {
         }
         if(Catalog.Assistant(p))return InactiveAssistant(s,p);
         if(OemPreloads.OptionalListener(p)&&!InactiveListener(OptionalRead(s.Device,"settings --user 0 get secure enabled_notification_listeners"),p))return false;
-        return (!s.NeedsReview(Db,p)&&!NeedsIcon(s,p))||Launchers(s.Device).Contains(p);
+        return MicrosoftApps.Matches(p)||ManualRules.Background(p)||(!s.NeedsReview(Db,p)&&!NeedsIcon(s,p))||Launchers(s.Device,s.Disabled.Contains(p)).Contains(p);
     }
     static bool NeedsIcon(Scan s,string p){
         return s.FactoryApk(p)&&p!=RealmePreloads.AmazonService;
@@ -102,6 +102,7 @@ internal sealed partial class Engine {
         s.Offered=new List<string>();
         var launchers=pool.Any(p=>NeedsIcon(s,p)||(s.NeedsReview(Db,p)&&!Catalog.Assistant(p))) ?
             Launchers(s.Device) : new HashSet<string>();
+        var offIcons=pool.Any(s.Disabled.Contains)?Launchers(s.Device,true):new HashSet<string>();
         var keep=pool.Any(Db.Browsers.Contains)?WebKeep(s,false):null;
         if(keep!=null)s.Protected.UnionWith(keep);
         foreach(var p in pool){
@@ -109,7 +110,10 @@ internal sealed partial class Engine {
             if(s.Protected.Contains(p))continue;
             bool assistant=Catalog.Assistant(p), browser=Db.Browsers.Contains(p), review=s.NeedsReview(Db,p);
             if(browser&&keep==null)continue;
-            if((NeedsIcon(s,p)||review)&&!assistant&&!launchers.Contains(p))continue;
+            if((NeedsIcon(s,p)||review)&&!assistant&&!ManualRules.Background(p)&&!(s.Disabled.Contains(p)?offIcons:launchers).Contains(p)){
+                s.Findings.Add(Db.Display(p)+" ("+p+") — "+Ui.NoIcon);
+                continue;
+            }
             if(p==RealmePreloads.Instant&&s.SystemApps.Contains(p)){
                 s.InstantSettings=InstantAvailable(s.Device);
                 if(s.InstantSettings||s.Device.Label.StartsWith("realme RMX5171 ",StringComparison.OrdinalIgnoreCase)){
@@ -118,9 +122,14 @@ internal sealed partial class Engine {
                 }
             }
             if(assistant&&!InactiveAssistant(s,p))continue;
-            if(review||browser||Catalog.Social(p)||Catalog.AppMarket(p)||s.FactoryApk(p)||p==RealmePreloads.Magazine||OemPreloads.Theme(p)){
-                var dump=OptionalRead(s.Device,"dumpsys package "+p);
-                if(EligibleState(s,p,dump)==null){
+            // Some watch apps request the profile without exposing a queryable service.
+            // Ad targets have just passed the same manifest check in Before.
+            bool inspect=review||browser||Catalog.Social(p)||Catalog.AppMarket(p)||s.FactoryApk(p)||p==RealmePreloads.Magazine||OemPreloads.Theme(p);
+            var dump=inspect||!AdCenter.IsService(p)?OptionalRead(s.Device,"dumpsys package "+p):"";
+            if(WatchGuard.Declared(dump)){s.Companions.Add(p);continue;}
+            if(inspect||!AdCenter.IsService(p)){
+                if(EligibleState(s,p,CheckSamsungSetup(s.Device,p,dump))==null||!ExtraRoleSafe(s.Device,p,dump)){
+                    if(p!=RealmePreloads.Magazine)s.Findings.Add(Db.Display(p)+" ("+p+") — "+Ui.CheckFailed);
                     if(p==RealmePreloads.Magazine)s.Findings.Add(Db.Names[p]+" ("+p+") — "+
                         (dump.Contains("android.intent.category.HOME")?Ui.HomeGuard:Ui.CheckFailed));
                     continue;
@@ -129,11 +138,12 @@ internal sealed partial class Engine {
                 if(OemPreloads.Theme(p))s.Findings.Add(Db.Names[p]+" ("+p+") — "+(review?Ui.InReview:Ui.InMain)+" "+Ui.ThemeWarning);
                 if(RealmePreloads.Media(p))s.Findings.Add(Db.Names[p]+" ("+p+") — "+Ui.InReview+" "+(OemPreloads.Video(p)?Ui.VideoWarning:Ui.RecorderWarning));
             }
+            if(!s.ManualEvidence(p,dump))continue;
             if(review)s.Review.Add(p);else s.Offered.Add(p);
         }
         foreach(var p in s.Installed.Keys.OrderBy(x=>x,StringComparer.Ordinal)){
-            if(!Db.Names.ContainsKey(p)||(!Db.Browsers.Contains(p)&&!Catalog.Assistant(p)&&!Catalog.Social(p)&&!Catalog.AppMarket(p)))continue;
-            string reason=!s.Active(p)?Ui.Disabled:s.Protected.Contains(p)?Ui.ProtectedRole:
+            if(MicrosoftApps.Matches(p)||!Db.Names.ContainsKey(p)||(!Db.Browsers.Contains(p)&&!Catalog.Assistant(p)&&!Catalog.Social(p)&&!Catalog.AppMarket(p)))continue;
+            string reason=s.Disabled.Contains(p)&&s.CanRemoveSelected(p)?s.ManualInfo(p):!s.Active(p)?Ui.Disabled:s.Protected.Contains(p)?Ui.ProtectedRole:
                 s.Offer(p)?Ui.InMain:s.Review.Contains(p)?Ui.InReview:
                 !s.SystemApps.Contains(p)&&!s.Provisioned.ContainsKey(p)?Ui.NoPreload:
                 Db.Browsers.Contains(p)?Ui.NoBrowser:Catalog.Assistant(p)?Ui.NoAssistant:Ui.CheckFailed;

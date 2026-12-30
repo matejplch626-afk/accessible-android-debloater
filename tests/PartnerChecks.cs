@@ -40,7 +40,7 @@ internal static partial class Tests {
         var e=new Engine(f,db);var s=View(e);
         Check(s.Offered.Count==4&&s.Offer(theme)&&extras.All(p=>s.Partner(p)&&s.Offer(p)&&!s.DisableOnly(p))&&f.Writes.Count==0,
             "factory partners, identical copied APKs and unused theme monitor detected");
-        Check(s.Review.Count==2&&new[]{video,recorder}.All(p=>s.Review.Contains(p)&&s.DisableOnly(p)),"reviewed media warnings require manual choice, disable only");
+        Check(s.Review.Count==2&&new[]{video,recorder}.All(p=>s.Review.Contains(p)&&s.DefaultDisable(p)),"reviewed media warnings require manual choice, default disable");
         Check(Batch(e,s,new[]{recorder,video}).Skipped==2&&f.Writes.Count==0,"media not in ordinary blind removal");
         factory=new string('b',64);Check(!View(e).Available(shop)&&!View(e).Available(service)&&View(e).Offer(direct),"tampered mirror blocked separately");
         factory="";Check(!View(e).Available(shop),"missing factory hash fails closed");factory=hash;

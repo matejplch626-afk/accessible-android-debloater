@@ -223,3 +223,37 @@ com.facebook.system|Meta App Installer
 com.google.android.apps.subscriptions.red|Google One
 com.google.android.apps.docs|Google Drive
 com.coloros.soundrecorder|realme and OPPO sound recorder
+com.sec.android.easyMover|Samsung Smart Switch Mobile
+com.aura.oobe.samsung.gl|AppCloud (Aura)
+com.aura.oobe.samsung|AppCloud (Aura)
+com.hihonor.assistant|HONOR AI Suggestions
+com.hihonor.hnmagicportal|HONOR Magic Portal
+com.hihonor.magictranslate|HONOR Translate
+com.hihonor.recordassistant|HONOR call and meeting assistant
+com.hihonor.search|HONOR Search
+com.hihonor.lens|HONOR Lens, code and text scanning
+com.hihonor.android.clone|HONOR Device Clone
+com.hihonor.mirror|HONOR Mirror
+com.hihonor.userguide|HONOR user guide
+com.hihonor.tips|HONOR Tips
+com.hihonor.email|HONOR Email
+com.hihonor.hnofficelauncher|HONOR Docs launcher
+com.hihonor.hnoffice|HONOR Docs
+com.hihonor.hnmusicplayer|HONOR Music
+com.hihonor.hnvideoplayer|HONOR Video player
+com.hihonor.android.totemweather|HONOR Weather
+com.hihonor.linktowindowsservice|Link to Windows, HONOR service
+com.microsoftsdk.crossdeviceservicebroker|Microsoft Cross Device Service Broker
+com.touchtype.swiftkey|Microsoft SwiftKey keyboard
+com.swiftkey.swiftkeyconfigurator|SwiftKey factory settings
+com.microsoft.copilot|Microsoft Copilot
+com.google.android.apps.chromecast.app|Google Home
+com.google.android.apps.tachyon|Google Meet
+com.hihonor.calculator|HONOR Calculator
+com.hihonor.calendar|HONOR Calendar
+com.hihonor.filemanager|HONOR Files
+com.hihonor.soundrecorder|HONOR Recorder
+com.hihonor.notepad|HONOR Notes
+com.hihonor.phoneservice|My HONOR
+com.hihonor.photos|HONOR Gallery
+com.hihonor.compass|HONOR Compass

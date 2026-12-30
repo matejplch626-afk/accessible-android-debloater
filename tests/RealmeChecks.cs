@@ -92,7 +92,7 @@ internal static partial class Tests {
             s.Offered.All(s.DisableOnly)&&f.Writes.Count==0,"realme read-only stubs only in bulk list, other factory titles in manual review");
         using(var form=new MainForm(e)){
             form.Fill(s,false);
-            Check(form.Details(Insta).Contains(Ui.FactoryStub)&&form.Findings().Contains(Ui.FactoryStub),"realme F2 and F3 explain disable only");
+            Check(form.Details(Insta).Contains(Ui.FactoryStub)&&form.Findings().Contains(Ui.FactoryStub)&&form.Details(Insta).Contains(Ui.NoCopyWarning),"realme F2 and F3 describe stub and distinguish normal disabling from explicit removal");
         }
         Check(RealmePreloads.Paths(paths+"\n"+paths).Count==0&&RealmePreloads.Paths(paths.Replace(root,"/data/app/")).Count==0&&
             RealmePreloads.Paths(paths.Replace("installer=null","installer=com.android.vending")).Count==0,

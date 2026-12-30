@@ -7,7 +7,7 @@ namespace Aad {
 // Do not infer the install source from the brand or the absence of an installer.
 // A system image path needs matching, immutable mount information, including its children.
 internal static class OemPreloads {
-    static readonly Regex root=new Regex(@"^/(?:product|system|system_ext|vendor|oem|odm|cust|preload|prism|optics|version|my_preload|my_product|my_region|my_stock|hw_product|hw_cust|mi_ext|oppo_product)\z");
+    static readonly Regex root=new Regex(@"^/(?:product|system|system_ext|vendor|oem|odm|cust|preload|product_h|prism|optics|version|my_preload|my_product|my_region|my_stock|hw_product|hw_cust|mi_ext|oppo_product)\z");
     static readonly Regex apk=new Regex(@"^/[A-Za-z0-9_]+/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/){1,9}[A-Za-z0-9_-][A-Za-z0-9._-]*\.apk\z");
     static readonly Regex directory=new Regex(@"^/(?:app|priv-app|preload|preloads|preinstall|preinstalled|preloadapp|preinstallapp|system-app|third-app|data-app|del-app|del-app-pre|removable|apps|uninstall|delapp|partner|carrier)(/|$)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
     public static bool ImagePath(string path){
@@ -15,7 +15,8 @@ internal static class OemPreloads {
         int split=path.IndexOf('/',1);
         if(split<0||!root.IsMatch(path.Substring(0,split)))return false;
         string rel=path.Substring(split);
-        return directory.IsMatch(rel)||Regex.IsMatch(rel,@"^/(?:etc|region|country|custom|cota|carrier|product|[A-Z]{2,4})/(?:preload|preinstall|app|apps|del-app)/");
+        return path.StartsWith("/version/cust/app/",StringComparison.Ordinal)||
+            path.StartsWith("/product_h/region_comm/oversea/app/",StringComparison.Ordinal)||directory.IsMatch(rel)||Regex.IsMatch(rel,@"^/(?:etc|region|country|custom|cota|carrier|product|[A-Z]{2,4})/(?:preload|preinstall|app|apps|del-app)/");
     }
     public static bool Immutable(string path,string mounts){
         if(!ImagePath(path))return false;
@@ -47,7 +48,7 @@ internal static class OemPreloads {
     public static bool OptionalMedia(string p){return Recorder(p)||Video(p);}
     // The enabled listener settings and actual accessibility/voice roles are checked separately.
     public static bool OptionalListener(string p){
-        return Theme(p)||OptionalMedia(p)||RealmePreloads.Mirrors.ContainsKey(p)||
+        return p==MicrosoftApps.Link||Theme(p)||OptionalMedia(p)||RealmePreloads.Mirrors.ContainsKey(p)||
             new[]{"com.spotify.music","com.netflix.mediaclient","com.linkedin.android","com.zhiliaoapp.musically",
             "com.einnovation.temu","com.booking","com.amazon.avod.thirdpartyclient","com.amazon.kindle"}.Contains(p);
     }

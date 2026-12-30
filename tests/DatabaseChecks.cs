@@ -105,7 +105,7 @@ internal static partial class Tests {
             "changed risk and new dependency veto prior choices");
         Check(!next.Rules.Names.ContainsKey("org.example.newapp")&&next.Rules.ReviewOnly.SetEquals(db.ReviewOnly),
             "downloaded recommendations never promote a new app");
-        var fake=new Fake(Game,Office,Ad,"org.example.newapp","org.mystery.accessibility");
+        var fake=new Fake(Game,Office,Ordinary,"org.example.newapp","org.mystery.accessibility");
         fake.Access="org.mystery.accessibility/.Service";
         var engine=new Engine(fake,bundled.Rules);
         var old=View(engine);
@@ -115,7 +115,7 @@ internal static partial class Tests {
             "committing an entire set cannot mutate a running engine or snapshot");
         var updated=new Engine(fake,store.Current.Rules);
         var active=View(updated);
-        Check(active.Offered.SequenceEqual(new[]{Ad})&&active.Protected.Contains("org.mystery.accessibility")&&
+        Check(active.Offered.SequenceEqual(new[]{Ordinary})&&active.Protected.Contains("org.mystery.accessibility")&&
             !active.Available("org.example.newapp"),"live protections and local limits remain in force");
         Check(Batch(updated,active,new[]{Game},true).Restored==1&&!View(updated).Offer(Game),
             "new veto permits safe recovery of prior entry but blocks a new removal");

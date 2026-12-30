@@ -93,7 +93,7 @@ internal static partial class Tests {
             window.Fill(s,true);
             Check(!button.Enabled, "ad action unavailable during recovery");
             window.Fill(View(new Engine(new Fake(Game),db)),false);
-            Check(!button.Enabled && !status.Text.Contains("Alt+X"), "no Xiaomi control on realme");
+            Check(button.Enabled && status.Text.Contains("Alt+X"), "manufacturer guidance on realme");
         }
         r=Batch(e,s,s.Offered);
         Check(r.Disabled==1 && r.Removed==1 && f.Writes.Contains(off+global) &&

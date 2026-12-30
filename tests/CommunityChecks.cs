@@ -8,7 +8,7 @@ namespace Aad {
 internal static partial class Tests {
     static void Community(){
         Files.Root=Fresh();
-        var f=new Fake(Ad,Game,Office,"net.example.other","org.unknown.reader");
+        var f=new Fake(Ordinary,Game,Office,"net.example.other","org.unknown.reader");
         f.Add("org.example.user",false);f.Add("org.example.off",false);
         f.Access="org.unknown.reader/.Reader";f.Disabled.Add("org.example.off");f.Disabled.Add(Office);
         var e=new Engine(f,db);var s=View(e);
@@ -42,7 +42,7 @@ internal static partial class Tests {
                 view.group.SelectedIndex=2;view.search.Clear();
                 Check(view.rows.Items.Count==2,"inventory cannot broaden recommendations");
             }
-            window.Locate(Ad,1);
+            window.Locate(Ordinary,1);
             Check(window.ChosenIds(false).SequenceEqual(new[]{Game})&&f.Writes.Count==0,"locating a row is read only and preserves other checks");
             window.Locate(Office,3);
             Check(window.list.Items.Count==1&&window.ChosenIds(false).Length==0,"jump to recovery never restores by itself");
@@ -113,7 +113,7 @@ internal static partial class Tests {
     }
     static void WirelessChecks(){
         Files.Root=Fresh();
-        var f=new Fake(Ad,Game);var radio=new TestRadio(f);
+        var f=new Fake(Ordinary,Game);var radio=new TestRadio(f);
         var e=new Engine(radio,db);
         Check(Wireless.Endpoint(radio.Host)&&Wireless.Endpoint("172.31.5.4:42000")&&
             new[]{"8.8.8.8:4321","192.168.10.8:5555","127.0.0.1:31000","192.168.1.1:99333","192.168.1.1:32","10.0.0.1:33000 x","10.0.0.1:33000\n","10.00.0.1:33000"}.All(x=>!Wireless.Endpoint(x)),"allow private IPv4 endpoints only and reject extra arguments");
@@ -129,7 +129,7 @@ internal static partial class Tests {
         var s=View(e);var usb=new Engine(f,db);var cable=View(usb);
         Check(e.IsWifi&&s.Device.Key==cable.Device.Key&&!s.Device.Same(cable.Device),"verified wireless and USB phone share history but never an active batch");
         Check(Batch(e,cable,new[]{Game}).Problem.Length>0&&f.Writes.Count==0,"transport switch refuses previous scan");
-        Check(Batch(e,s,new[]{Ad}).Removed==1&&Batch(usb,View(usb),new[]{Ad},true).Restored==1,"Wi-Fi change restored over USB");
+        Check(Batch(e,s,new[]{Ordinary}).Removed==1&&Batch(usb,View(usb),new[]{Ordinary},true).Restored==1,"Wi-Fi change restored over USB");
         e.Disconnect();
         Check(!e.IsWifi&&!radio.Active,"disconnect targets the verified phone");
         radio.Active=true;radio.Mdns=true;radio.Host="192.168.10.33:38888";radio.Port="38888";f.Transport="87";
@@ -144,7 +144,7 @@ internal static partial class Tests {
         radio.Hardware="RTEST829";radio.Port="45556";
         Check(Rejects(()=>View(e)),"TLS port mismatch rejected");
         radio.Port="38888";f.After=_=>radio.ReplyLost=true;
-        var interrupted=Batch(e,View(e),new[]{Game,Ad});
+        var interrupted=Batch(e,View(e),new[]{Game,Ordinary});
         Check(interrupted.Problem.Length>0&&f.Writes.Count==1&&new Journal(s.Device,db).Items[Game]=="P0","wireless loss keeps pending record and stops batch");
         radio.ReplyLost=false;f.After=null;
         Check(Batch(usb,View(usb),new[]{Game},true).Restored==1,"interrupted wireless change restored over USB");

@@ -1,4 +1,4 @@
-Accessible Android Debloater (AAD) 1.5.0
+Accessible Android Debloater (AAD) 1.6.0
 Created by Matej Plch and Codex.
 
 Getting started
@@ -21,6 +21,12 @@ Your first scan over USB
 
 Alt+A opens All apps. Search here and filter by disabled apps. F2 explains each decision. In the main window, Alt+Y chooses disable only when removal is available. Press Alt+W for experimental Wi-Fi and to verify your existing ADB 37.0.3. See F1 for details.
 
+Alt+R opens individual review. Alt+M lists Microsoft apps, including your own installations. In these lists, press Space to select individual items. Alt+V disables them. In all three lists Alt+E requests removal of checked apps without falling back to disabling. Press F2 for details. Apps without a system copy may need reinstallation. Alt+E requires additional confirmation for them.
+
+If an app returns after a restart and you no longer need its local data, press F2. On Android 9 to 16, use Alt+J for eligible apps. Read the list and scope before confirming removal with data deletion. Alt+O cannot recover deleted data.
+
+AAD automatically protects known watch and tracker apps. Press Alt+A and select the Protected filter. Press F2 to read the reason.
+
 Press Alt+B for Databases. Updates require confirmation. Press Alt+N to scan again afterwards. Weekly checks are optional. Local data works offline.
 
 Trying one change
@@ -30,6 +36,12 @@ Press Space to check one nonessential app and press Alt+V. Press Escape during t
 The shortcuts have different effects. Alt+V processes checked apps only. In the main list, Alt+D processes all recommended apps, including any you have unchecked.
 
 Press Alt+O to open Recovery. Select the change with Space, then press Alt+V. If the phone no longer has the installation files, you may need to reinstall the app. Recovery cannot guarantee that you will get your data back.
+
+Ads and recommendations
+
+Press Alt+N to scan, then Alt+X in the main recommendations view. Ads and recommendations is available for Xiaomi, Redmi, POCO, Motorola, Samsung, realme, OPPO and vivo. The window shows service states and guidance. Opening it makes no changes. Disable buttons appear only when eligible services exist.
+
+Tab to the services. Press Space to select individual services. Alt+V disables only those selected. Alt+D includes unchecked services in this window. The selection in the main window has no effect on these actions. Press Escape within eight seconds to cancel. Use Alt+P in the main window to review results. In Recovery, opened by Alt+O, check just the services to restore and press Alt+V.
 
 Turn off USB debugging when you finish.
 

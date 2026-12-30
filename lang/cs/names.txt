@@ -223,3 +223,37 @@ com.facebook.system|Instalátor aplikací Meta
 com.google.android.apps.subscriptions.red|Google One
 com.google.android.apps.docs|Disk Google
 com.coloros.soundrecorder|Audiozáznamník Realme a OPPO
+com.sec.android.easyMover|Samsung Smart Switch Mobile
+com.aura.oobe.samsung.gl|AppCloud (Aura)
+com.aura.oobe.samsung|AppCloud (Aura)
+com.hihonor.assistant|Návrhy AI HONOR
+com.hihonor.hnmagicportal|Magic Portal HONOR
+com.hihonor.magictranslate|Překladač HONOR
+com.hihonor.recordassistant|Asistent záznamů a schůzek HONOR
+com.hihonor.search|Vyhledávání z plochy HONOR
+com.hihonor.lens|HONOR Lens, skenování kódů a textu
+com.hihonor.android.clone|Klonování telefonu HONOR
+com.hihonor.mirror|Zrcadlo HONOR
+com.hihonor.userguide|Uživatelská příručka HONOR
+com.hihonor.tips|Tipy HONOR
+com.hihonor.email|E-mail HONOR
+com.hihonor.hnofficelauncher|Dokumenty HONOR, spouštěč
+com.hihonor.hnoffice|Dokumenty HONOR
+com.hihonor.hnmusicplayer|Hudba HONOR
+com.hihonor.hnvideoplayer|Přehrávač videí HONOR
+com.hihonor.android.totemweather|Počasí HONOR
+com.hihonor.linktowindowsservice|Propojení s Windows, služba HONOR
+com.microsoftsdk.crossdeviceservicebroker|Microsoft, služba propojení zařízení
+com.touchtype.swiftkey|Klávesnice Microsoft SwiftKey
+com.swiftkey.swiftkeyconfigurator|Tovární nastavení SwiftKey
+com.microsoft.copilot|Microsoft Copilot
+com.google.android.apps.chromecast.app|Google Home
+com.google.android.apps.tachyon|Google Meet
+com.hihonor.calculator|Kalkulačka HONOR
+com.hihonor.calendar|Kalendář HONOR
+com.hihonor.filemanager|Správce souborů HONOR
+com.hihonor.soundrecorder|Diktafon HONOR
+com.hihonor.notepad|Poznámky HONOR
+com.hihonor.phoneservice|Můj HONOR
+com.hihonor.photos|Galerie HONOR
+com.hihonor.compass|Kompas HONOR

@@ -15,37 +15,37 @@ internal static partial class Tests {
             else failures.Add(name);
         };
         Files.Root = Fresh();
-        var f = new Fake(Ad, Game);
+        var f = new Fake(Ordinary, Game);
         var e = new Engine(f, db);
         var s = View(e);
         f.After = _ => f.DefaultVoice = Game;
-        var r = Batch(e, s, new[]{Ad, Game});
-        expect(r.Skipped == 1 && f.Writes.SequenceEqual(new[]{"pm uninstall -k --user 0 " + Ad}),
+        var r = Batch(e, s, new[]{Ordinary, Game});
+        expect(r.Skipped == 1 && f.Writes.SequenceEqual(new[]{"pm uninstall -k --user 0 " + Ordinary}),
             "recheck the selected voice between two Android 16 removals");
 
         Files.Root = Fresh();
-        f = new Fake(Ad, Game) { Api = "37", Release = "17" };
+        f = new Fake(Ordinary, Game) { Api = "37", Release = "17" };
         e = new Engine(f, db);
         s = View(e);
         f.After = _ => f.Override = c => c == "pm list packages -d --user 0" ? new Result(0,"") : null;
-        r = Batch(e, s, new[]{Ad, Game});
+        r = Batch(e, s, new[]{Ordinary, Game});
         string entry;
         expect(r.Problem != "" && f.Writes.Count == 1 && r.Disabled == 0 &&
-               new Journal(s.Device, db).Items.TryGetValue(Ad, out entry) && entry == "P0",
+               new Journal(s.Device, db).Items.TryGetValue(Ordinary, out entry) && entry == "P0",
             "missing disabled row after write stops the batch and preserves pending recovery");
         f.After = null;
         f.Override = null;
-        r = Batch(e, View(e), new[]{Ad}, true);
-        expect(r.Restored == 1 && !f.Disabled.Contains(Ad), "recovery after incomplete verification");
+        r = Batch(e, View(e), new[]{Ordinary}, true);
+        expect(r.Restored == 1 && !f.Disabled.Contains(Ordinary), "recovery after incomplete verification");
 
         Files.Root = Fresh();
-        f = new Fake(Ad);
+        f = new Fake(Ordinary);
         e = new Engine(f, db);
         s = View(e);
-        f.FakeSuccess.Add(Ad);
+        f.FakeSuccess.Add(Ordinary);
         f.After = _ => f.Override = c => c == "pm list packages --user 0" ? new Result(0,"package:android") : null;
-        r = Batch(e, s, new[]{Ad});
-        expect(r.Removed == 0 && r.Problem != "" && new Journal(s.Device, db).Items.ContainsKey(Ad),
+        r = Batch(e, s, new[]{Ordinary});
+        expect(r.Removed == 0 && r.Problem != "" && new Journal(s.Device, db).Items.ContainsKey(Ordinary),
             "truncated installed list cannot falsely confirm removal");
 
         foreach (var malformed in new[]{
@@ -71,32 +71,32 @@ internal static partial class Tests {
         }
 
         Files.Root = Fresh();
-        f = new Fake(Ad, Game);
+        f = new Fake(Ordinary, Game);
         e = new Engine(f, db);
         s = View(e);
         using (var window = new MainForm(e)) {
             window.Fill(s, false);
             window.list.Items[0].Checked = true;
             string path = Path.Combine(Files.Root, "obnova", s.Device.Key + ".txt");
-            Files.Atomic(path, Ad+" D0\r\n"+Ad+" R1");
+            Files.Atomic(path, Ordinary+" D0\r\n"+Ordinary+" R1");
             bool rejected = false;
             try { window.Fill(s, true); } catch (Exception ex) { rejected = ex is PhoneError; }
             expect(rejected && window.list.Items.Count == 2 && window.list.Items[0].Checked &&
                 window.list.AccessibleName.Contains((Ui.Locale=="cs-CZ"?"odebrání":"removal")), "corrupt recovery list keeps current selection and mode");
             r = Batch(e, s, s.Offered);
-            expect(r.Problem.Contains((Ui.Locale=="cs-CZ"?"poškozen":"damaged")) && f.Writes.Count == 0 && File.ReadAllText(path) == Ad+" D0\r\n"+Ad+" R1",
+            expect(r.Problem.Contains((Ui.Locale=="cs-CZ"?"poškozen":"damaged")) && f.Writes.Count == 0 && File.ReadAllText(path) == Ordinary+" D0\r\n"+Ordinary+" R1",
                 "duplicate journal entries produce a clear error without writes");
         }
         Files.Root = Fresh();
-        f = new Fake(Ad, Game);
+        f = new Fake(Ordinary, Game);
         e = new Engine(f, db);
         s = View(e);
-        r = Batch(e, s, new[]{Ad});
-        expect(r.Log.ToString().Contains(db.Names[Ad]) && r.Log.ToString().Contains(Ad),
+        r = Batch(e, s, new[]{Ordinary});
+        expect(r.Log.ToString().Contains(db.Names[Ordinary]) && r.Log.ToString().Contains(Ordinary),
             "report includes the localised name and exact package identifier");
 
         Files.Root = Fresh();
-        f = new Fake(Ad, Game) { Api = "37", Release = "17" };
+        f = new Fake(Ordinary, Game) { Api = "37", Release = "17" };
         e = new Engine(f, db);
         s = View(e);
         using (var window = new MainForm(e)) {

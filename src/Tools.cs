@@ -157,7 +157,7 @@ internal sealed class LocalAdb:IAdb,IPairing {
         var r=Exec(Tools.Adb,"pair "+endpoint,35000,code);
         return new Result(r.Ok&&r.Out.Contains("Successfully paired")?0:1,"");
     }
-    public Result Run(string args) {return Exec(Tools.Adb,args,args.Contains("uninstall ")||args.Contains("install-existing ")?75000:25000);}
+    public Result Run(string args) {return Exec(Tools.Adb,args,args.Contains(" pull ")?180000:args.Contains("uninstall ")||args.Contains("install-existing ")?75000:25000);}
     internal static Result Exec(string exe,string args,int timeout,string input=null) {
         var si=new ProcessStartInfo(exe,args){UseShellExecute=false,CreateNoWindow=true,WorkingDirectory=Path.GetDirectoryName(exe),
             RedirectStandardInput=input!=null,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8};

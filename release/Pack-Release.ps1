@@ -5,9 +5,9 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Set-StrictMode -Version Latest
 $Run = (Resolve-Path -LiteralPath $Run).Path
-if ((Get-Content -LiteralPath (Join-Path $Run 'verified.txt')) -notin '362','365') {throw 'Build tests missing'}
+if ((Get-Content -LiteralPath (Join-Path $Run 'verified.txt')) -notin '566','569') {throw 'Build tests missing'}
 $src = Join-Path $Run 'source'
-$sourceZip = 'AAD-1.5.0-source.zip'
+$sourceZip = 'AAD-1.6.0-source.zip'
 $target = Join-Path $Run ('packages-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $target | Out-Null
 & node (Join-Path $PSScriptRoot 'Guide.cjs') $src
@@ -58,7 +58,7 @@ $hashes = foreach ($lang in 'cs','en') {
     }
     $bin = Join-Path $unpack 'AAD.exe'
     $meta = [Diagnostics.FileVersionInfo]::GetVersionInfo($bin)
-    if ($meta.CompanyName -cne $by -or $meta.FileVersion -ne '1.5.0.0') { throw 'Executable metadata mismatch' }
+    if ($meta.CompanyName -cne $by -or $meta.FileVersion -ne '1.6.0.0') { throw 'Executable metadata mismatch' }
     $assembly = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($bin))
     $resources = @{'help'=$f1; 'names'="lang/$lang/names.txt";'uad'='data/uad_lists.json'; 'rules'='data/rules.txt'; 'license'='LICENSE'; 'agpl'='data/adl/COPYING';'google.hash'='data/google.hash';'terms'='data/sdk-license.txt'}
     foreach ($db in 'aosp','carrier','google','misc','oem') { $resources["adl.$db"]="data/adl/$db.json" }
@@ -75,7 +75,7 @@ $hashes = foreach ($lang in 'cs','en') {
     }
     if (!$txt.Contains($manual) -or !$txt.Contains($folder)) {throw 'Broken quick start reference'}
     [xml]$dom = $html.Replace('<!DOCTYPE html>','')
-    if ($dom.DocumentElement.GetAttribute('lang') -cne $lang -or $dom.SelectNodes('//h1').Count -ne 1 -or $dom.SelectNodes('//main/section/h2').Count -ne 16 -or $dom.SelectNodes('//dt').Count -ne 25) { throw "Guide structure $lang" }
+    if ($dom.DocumentElement.GetAttribute('lang') -cne $lang -or $dom.SelectNodes('//h1').Count -ne 1 -or $dom.SelectNodes('//main/section/h2').Count -ne 19 -or $dom.SelectNodes('//dt').Count -ne 28) { throw "Guide structure $lang" }
     if ($dom.SelectNodes('//script|//*[@src]|//link').Count) { throw "External dependency $lang" }
     foreach ($link in $dom.SelectNodes('//a')) {
         $href = $link.GetAttribute('href')

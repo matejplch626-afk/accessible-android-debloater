@@ -1,12 +1,12 @@
-Accessible Android Debloater 1.5.0
+Accessible Android Debloater 1.6.0
 English guide to AAD for NVDA users
 Created by Matej Plch and Codex.
 You need Windows 10 or 11 with .NET Framework 4.8 and a phone running Android 9 or later. Complete the initial setup on your own phone first. Make sure your screen reader and speech engine work, and back up your important data.
 
-GETTING STARTED WITH AAD 1.5.0
-Alt+N scans for bloatware without making changes. Use Space to check recommendations. Alt+V processes checked apps only. Alt+D includes unchecked recommendations. Press Escape within eight seconds to cancel. Alt+Y chooses disable only for this session when removal is available. Disabling usually hides an icon from the app drawer, depending on the launcher. It also stops the app from being available.
+GETTING STARTED WITH AAD 1.6.0
+Alt+N scans for bloatware without making changes. Press Space to check apps in the main list. Alt+V processes checked apps. Alt+D processes all recommendations, including unchecked ones. Alt+Y limits main list actions to disabling. Use Alt+E to request removal of checked apps without falling back to disabling. Press F2 for details on the current app. Press Escape within eight seconds to cancel the countdown.
 
-Alt+A opens All apps for the primary user. Search by name or package ID. Unknown apps are listed by ID. Tab to the filter and choose Disabled or another view with the arrows. F2 reads the reason. Ctrl+F returns to search. Enter locates eligible rows in recommendations, individual review or recovery without changing any checks. Escape returns. For apps disabled outside AAD, check Settings, Apps on the phone.
+Alt+A opens All apps for the primary user. Search by name or package ID. Unknown apps are listed by ID. Tab to the filter and choose Disabled or another view with the arrows. F2 reads the reason. Ctrl+F returns to search. Enter locates eligible rows in recommendations, individual review, Microsoft apps or recovery without selecting any apps. Escape returns. Press F2 on disabled apps to check removal and recovery options.
 
 DATABASE UPDATES
 Alt+B opens Databases. Choose Check for updates. AAD compares six lists and both licences on GitHub. It sends no app list or phone information. Optional weekly checks at launch are off by default. Checks never install data on their own. Press Escape to cancel a check or download. F5 repeats the status.
@@ -26,15 +26,29 @@ AAD chooses the appropriate action when it scans your phone. The buttons tell yo
 
 Android 17 and later. AAD disables apps for the primary user without attempting to uninstall them. A disabled app usually disappears from the app drawer. The app and its data stay on your phone, so disabling it does not free up storage. Press Alt+O to open Recovery and enable it again.
 
-Android 9 to 16. AAD first asks Android to remove a system app for the primary user while retaining its data. If Android refuses removal and device policy allows it, AAD tries to disable the app. The buttons are labelled “Remove checked” and “Remove all recommended”. AAD only disables partner apps without a system copy, except for verified, never-launched games and manufacturer preloads. If all the listed apps can only be disabled, the button labels change accordingly.
+Android 9 to 16. In the main list, Alt+V and Alt+D request removal of system apps for the primary user while retaining data. If Android refuses removal and device policy permits, AAD can try disabling the app. These two commands only disable ordinary partner offers, with an exception for verified, never-launched games and manufacturer preloads. Alt+E requests removal without falling back to disabling. All these actions leave factory copies on the system partition intact.
 
 If the phone refuses to disable an app, AAD skips it and continues with the next one. Press Alt+P to review the results. AAD stops making changes if it cannot verify the Android version, the connection or the protection of essential services. After an Android update, press Alt+N to scan your phone again.
+
+WHEN TO CHOOSE REMOVAL
+A disabled app remains installed. If your phone keeps enabling an app you no longer need, consider using Alt+E to remove it for the primary user. For system apps, the factory copy stays on the phone. A system update may reinstall the app or supply it under a different package name. Run a fresh scan with Alt+N after an update.
+
+On an HONOR Magic8 Lite with Android 16, SwiftKey and its configuration component were enabled again after two separate restarts despite being disabled each time. Once removed for the primary user, both stayed removed through the next restart. This test covered a restart. It did not include a system update. Before removing a keyboard, check that another keyboard is set up and working.
+
+WHEN AN APP RETURNS AFTER A RESTART
+Alt+E asks Android to keep the app’s data. Some phones reinstall the app after a restart. On Android 9 to 16, you can choose to remove an app and delete its local data on any brand of phone. Save important notes, recordings and other files elsewhere first. AAD does not back up personal data. Alt+O cannot recover it.
+
+In the main list, Review more apps or Optional Microsoft apps, press Space to check just the apps you want to remove. Press F2 to hear the scope of removal. Press Alt+J and use the arrow keys to review the summary. Tab moves first to Cancel and then to Remove and delete data. After confirming, you have eight seconds to press Escape to cancel. AAD must verify each app’s version. If removal fails, AAD will not try to disable the app. Press Alt+P for the results.
+
+Removal usually affects only the primary user. When the phone explicitly identifies a removable preinstalled app, AAD can request device-wide removal. This requires a single user profile and a single verified APK on a read-only partition. AAD shows the scope before you confirm. Before device-wide removal, AAD saves the installer to the apk subfolder in its local data folder and compares SHA-256 checksums. If the backup fails, AAD skips removal. Press Alt+P to find the file path. Quick recovery with Alt+O may be unavailable. AAD does not automatically reinstall the saved APK.
+
+In an ADB test on an HONOR Magic8 Lite with Android 16, all 17 monitored apps returned after a restart following device-wide removal with data retention. We repeated the procedure without keeping data, starting with Compass. It stayed removed after a restart. We removed the remaining 16 apps the same way. After another restart, none of the 17 had returned. The factory files on the system partitions were untouched. Results may vary by manufacturer, app and system version. Run a fresh scan with Alt+N after an update.
 
 FIRST USB CONNECTION
 1. Open Settings on your phone. Find About phone and then Version or Software information. On most phones, tap Build number seven times. Enter your PIN if prompted. Search Settings for Developer options and turn on USB debugging. Menu names vary by manufacturer. Leave OEM unlocking alone. You do not need Fastboot mode.
 2. Unlock the phone and connect it with a USB data cable. Connect only one phone. Close emulators and turn off wireless debugging. Run AAD.exe and press Alt+N. If the Google tools are missing, read the licence. Press Tab to reach “I agree and download”. Internet access is needed to download tools and drivers and to check for database updates. If Windows Firewall asks whether adb.exe should accept connections on public or private networks, you can choose Cancel. These steps use USB only.
 3. On the phone, allow USB debugging only for the computer you just connected. Press Alt+N again. Scanning does not change any apps.
-4. Press Alt+L to move to the list. Use the arrow keys to browse. The first column gives the app name and the second shows the exact Android package name. Press Space to check or uncheck an app. All boxes start unchecked. Ctrl+A checks all boxes on the main list. Ctrl+U clears them. Alt+V processes only checked apps.
+4. Press Alt+L to move to the list. Use the arrow keys to browse. The first column gives the app name and the second shows the exact Android package name. Press Space to check or uncheck an app. All boxes start unchecked. Ctrl+A checks all boxes on the main list. Ctrl+U clears them. Alt+V processes only checked apps. To request removal without falling back to disabling, press Alt+E. If there is no verified system copy, AAD asks for separate confirmation. Recovery may require a new installation.
 5. Alt+D processes all recommended apps, including unchecked ones. On Android 17 and later, the buttons are labelled “Disable checked” and “Disable all recommended”. The keyboard shortcuts work across Android versions. You have eight seconds to press Escape to cancel. Once work begins, Escape stops further changes after the current step. Keep the cable connected until AAD finishes. Your phone may ask for confirmation.
 6. F5 repeats the current status without moving focus. You can also use Tab to reach the status text. Alt+P opens the last batch report with the AAD version, phone model, Android version and results. Each processed app is listed by name and package identifier. F1 opens this guide. When AAD is idle, press Alt+F4 to close it.
 
@@ -46,11 +60,11 @@ Preload checks now work across brands. AAD checks the APK path, read-only manufa
 If the manufacturer refuses changes through ADB, move to the app in the list and press F6. This opens App info on supported devices. If Disable is available, you can select it on the phone. A screen lock prompt may appear. Enter your code only on the phone. Scan again with Alt+N. Manual changes are outside AAD history. Reverse them in the phone settings. AAD cannot activate a greyed-out option.
 
 NEW IN VERSION 1.4.0
-Never-launched realme partner preloads such as Netflix, Booking.com, LinkedIn, Spotify, Temu and TikTok may now appear on the main list. AAD checks the read-only original, metadata and version. Three Amazon packages copied to user storage also require an SHA-256 match with a manufacturer APK. Missing installer information alone never proves provenance. Recovery may be unavailable after removal. To keep some apps, use Alt+V instead of Alt+D.
+Never-launched realme partner preloads such as Netflix, Booking.com, Spotify, Temu and TikTok may now appear on the main list. AAD checks the read-only original, metadata and version. Three Amazon packages copied to user storage also require an SHA-256 match with a manufacturer APK. Missing installer information alone never proves provenance. Recovery may be unavailable after removal. To keep some apps, use Alt+V instead of Alt+D.
 
 AAD distinguishes speech recognition lookups from providers. Screen readers and text-to-speech engines remain protected even when disabled. On realme, Theme Store can appear if its known notification monitor is inactive. AAD keeps it if access is granted. Removing Theme Store may limit theme, font and wallpaper options.
 
-ColorOS Recorder and Videos are available for individual disabling under Alt+R. You temporarily lose access to their features. Screen recordings may not open from notifications. AAD does not delete media files. Use Alt+O to re-enable disabled apps. F2 and F3 provide details.
+Select ColorOS Recorder and Videos individually under Alt+R. Disabling or removing them makes their features unavailable. Screen recordings may no longer play from notifications. Save important recordings first. Press F2 for available actions or F3 for an overview.
 
 NEW IN VERSION 1.3.2
 On realme, AAD distinguishes standalone games, the game hub and the InstantWeb quick app service. For six known games on a read-only manufacturer partition, it checks the exact folder and APK, version, launcher entry and whether the app has ever been opened. Never-launched games can be recommended for removal for the primary user. Games marked “recovery uncertain” may require a new installation from the store. On Android 17 and later AAD only disables them. 
@@ -61,7 +75,7 @@ NEW IN VERSION 1.3.1
 On some realme phones, preinstalled apps lack the system flag. AAD checks the APK location on the manufacturer's read-only partition, the installer records and the app state. Original Facebook and Instagram stubs that have never been opened can appear on the main list. Alt+D only disables those two stubs. The action for other apps depends on their origin and function. Use F2 and F3 for details.
 
 NEW IN VERSION 1.3
-AAD checks both complete databases. Alt+N only scans. Press F3 for a report on recognised App Market packages, Meta apps, browsers and assistants and why they are offered or kept. Press Escape to close the report.
+AAD checks both complete databases. Alt+N only scans. Press F3 for a report on recognised App Market packages, Meta apps, browsers, assistants and Microsoft apps and why they are offered or kept. Press Escape to close the report.
 
 App Market (realme, OPPO) is the manufacturer's store. AAD recognises com.heytap.market and com.oppo.market. Removing or disabling the store may stop some manufacturer updates. When both are selected, AAD processes verified partner apps before the store. Google Play is excluded.
 
@@ -69,25 +83,44 @@ Preinstalled Facebook, Facebook Lite, Instagram and three Meta services can appe
 
 Internet on realme phones can be the manufacturer's browser. AAD only offers it after verifying a different active default browser for HTTP and HTTPS and checking the system WebView. To switch browsers, set another browser as the default on your phone, test your links, back up your bookmarks and rescan with Alt+N.
 
-Alt+R opens Review more apps if additional candidates pass the checks. These are preinstalled apps whose features you may need. They can include voice assistants such as Breeno, Bixby and Mi AI. AAD requires evidence of a different configured assistant. It protects screen readers and speech engines. If in doubt, keep the app enabled. Press F2 for details. Select apps individually with Space and press Alt+V. AAD only disables them. Ctrl+A and Alt+D are unavailable here. Ctrl+U clears your selection. Press Alt+R to go back. Alt+O opens recovery.
+Alt+R opens Review more apps. Examples include YouTube Music, Google Home and Meet. On some HONOR devices, you may also see AI Suggestions, Magic Portal, translation, recording assistance, search and selected services without launcher icons. For assistants such as Breeno, Bixby or Mi AI, AAD must identify another configured assistant. Press F2 for details. Use Space to check items. Alt+V disables them. Alt+E requests removal. You do not have to enable eligible disabled apps first. Alt+D and Ctrl+A are unavailable here. Press Alt+R again to return.
+
+OPTIONAL MICROSOFT APPS
+After scanning with Alt+N, press Alt+M for the separate Microsoft list. Examples include OneDrive, Outlook, Word, Microsoft 365, SwiftKey, Link to Windows and identified supporting services. The list also includes user installations and disabled apps. Alt+D in the main list leaves all Microsoft items unchanged.
+
+Find an app with the arrow keys. Press F2 for its origin and available actions or F3 for the overview. Alt+A also includes an Optional Microsoft apps filter. A brand name alone does not confer protection. For SwiftKey, AAD checks for another enabled default keyboard available before the first unlock. For Link to Windows, checks include active notification access, accessibility services and device administrator status. Unrecognised items and components in a required role cannot be checked.
+
+Use Space to check individual items. Alt+V disables active apps. Alt+E requests removal of checked apps for the primary user only. For apps already disabled, only removal is available if checks pass. The chosen action must be available for every checked item. Otherwise, adjust your selection. Ctrl+U clears the selection. Alt+D and Ctrl+A are unavailable here. Press Alt+M again to return and clear the Microsoft selection.
+
+Save important files first. OneDrive photo backups, Outlook mail and calendar sync may stop. For items without a system copy, Alt+E also checks the version. A separate dialog lists the affected apps and asks for confirmation. No is selected by default. Alt+O may be unable to restore these apps. You may lose data and need to reinstall them. Escape cancels the eight-second countdown. Press Alt+P to review results.
 
 HOW AAD CHOOSES APPS
-AAD examines packages for the primary user, user 0. It offers specific preinstalled apps and offers supplied by known partner installers or app stores during device setup. When a list includes both actions, partner apps that can only be disabled are marked “disable only”. For regular stores, Android must explicitly identify an app as a setup installation or preload. You may have chosen such an app yourself during setup. If AAD cannot distinguish it from a regular installation, it skips the app. Apps you install yourself from Google Play or APK files without a system copy are excluded.
+AAD works only with the primary user, user 0. The main and review lists include verified preloads and offers provided by a known partner installer or store during setup. For ordinary stores, Android must explicitly identify a preload or setup install. You may still have chosen the app yourself. The separate Microsoft list under Alt+M can include your own installations.
 
-AAD matches exact package names locally against the bundled UAD-ng and Android Debloat List databases and a supplementary list of Google Play titles. The databases overlap. The stricter restriction takes precedence. The category “replace” means you may need another app to keep using that feature. Alt+D only includes apps on the main list, including any replacements listed there. Press F2 for details. Update the built-in lists using Alt+B.
+AAD matches exact package IDs against UAD-ng, Android Debloat List and a local supplementary list. AAD uses specific manual review rules for some optional manufacturer components. Press F2 for the source. A replace rating means you may need another app to retain that feature. A database entry alone is insufficient for a recommendation. Press Alt+B to manage databases.
 
-AAD skips unknown packages, packages with shared user IDs, detected accessibility services and speech engines, including those from sources outside Google Play. It checks package names, services and declared features. If the phone refuses a required safety check, AAD stops. AAD does not require root, modify the system partition, start Fastboot or restart your phone.
+AAD protects recognised screen readers, speech engines and their voice data, as well as watch and fitness band apps. Separate technical checks cover the default launcher, keyboard, device administration and shared UIDs. Querying the available voices does not make an app a speech engine. If a mandatory check fails, AAD stops the change. It requires no root access and does not modify the system partition or restart the phone.
 
 On some phones, optional apps provide features you may use. Review manufacturer app stores, games, social networks and Microsoft 365 carefully. OneDrive or Outlook may sync your photos, files, email or calendar. Save and sync any pending changes first. Removing a store may affect updates from that store. To keep any listed app, check only the apps you want to change and use Alt+V. On a new phone, start with one nonessential app and try restoring it. Behaviour may vary by firmware version.
 
 AAD verifies the state of each app after a change. Removing an app for the primary user does not free up space on the system partition. Apps may return after a system update.
 
-ADS ON XIAOMI, REDMI AND POCO PHONES
-Press Alt+N to scan your phone. From the recommendations view, press Alt+X to open Xiaomi ads. Review the status of ad services and guidance for recognised MIUI and HyperOS apps. Opening this window makes no changes.
+ADS AND RECOMMENDATIONS
+Press Alt+N to scan, then Alt+X in the main recommendations view. Ads and recommendations is available for Xiaomi, Redmi, POCO, Motorola, Samsung, realme, OPPO and vivo. The window shows service states and guidance. Opening it makes no changes. Disable buttons appear only when eligible services exist.
 
-If a service is eligible, press Tab to reach Disable available ad services and confirm. Press Escape within eight seconds to cancel. This action covers all eligible ad services listed in this window, regardless of the checkboxes in the main list. It leaves all other apps alone. To change just one service, use Space and Alt+V in the main list. Alt+D also includes the other recommended apps.
+Tab to the services. Press Space to select individual services. Alt+V disables only those selected. Alt+D includes unchecked services in this window. The selection in the main window has no effect on these actions. Press Escape within eight seconds to cancel. Use Alt+P in the main window to review results. In Recovery, opened by Alt+O, check just the services to restore and press Alt+V.
 
-AAD recognises the system packages com.miui.msa.global and com.miui.systemAdSolution. Even on older Android versions it only disables them for the primary user. If Android refuses the change, AAD respects the restriction. Press Alt+P for results or Alt+O for Recovery. AAD verifies service status. Some apps deliver their own ads, so disabling a service cannot guarantee that all ads will disappear.
+AAD checks the manufacturer, system package status, databases and speech protections. It only disables these services for the primary user, including in the main list. It cannot count ads inside apps. AAD accepts device restrictions when a change is refused. Options and names vary by region, carrier and system version.
+
+Motorola. MotoApps and Digital Turbine can offer additional apps. Disabling them leaves installed apps in place. For Glance, look in Settings, Home and lock screen, Lock screen, then Glance. Turning Glance off also hides stories and images.
+
+Samsung. AAD recognises AppCloud and Digital Turbine system services. If AppCloud declares a home screen, AAD only allows disabling a recognised variant with a post-setup activity. Setup must be complete and One UI Home must be the default launcher. AAD skips the service if the checks are inconclusive. In Galaxy Store settings you can turn off news and special offers if available. Keep update alerts and Samsung Weather warnings enabled. Notification settings cannot remove banners in forecasts or linked websites.
+
+Realme and OPPO. AAD can disable the separate com.opos.ads service if eligible. The lock screen magazine has its own setting. On realme, pictorial_enable may suggest the magazine is off even when the package is enabled. AAD never writes this setting. On vivo, check Lock screen poster or Magazine and V-Appstore offers if available. For vivo, AAD currently provides guidance and notification settings shortcuts.
+
+If a notification settings list is available, choose an app with the arrow keys and open its notification settings on the phone. Only turn off an identifiable promotions category. If in doubt, leave it unchanged. Undo manual changes on the phone, then press Alt+N to scan again.
+
+Xiaomi, Redmi and POCO. AAD checks com.miui.msa.global and com.miui.systemAdSolution and shows instructions for detected apps. Turning off ad personalisation alone does not reduce ad counts.
 
 Other options on the phone
 Search Settings for Authorization & revocation. If msa is listed, you can turn it off and confirm Revoke. Look for Receive recommendations in Security and its Cleaner section. Open the menu settings in Downloads or your profile settings in Themes. In Music and Mi Browser, check Advanced settings. Turn off Show ads or Recommendations where available. Labels may vary. Disabling ad personalisation alone does not reduce the number of ads. Undo any manual changes on the phone itself. AAD does not record them in Recovery.
@@ -95,10 +128,17 @@ Search Settings for Authorization & revocation. If msa is listed, you can turn i
 PROTECTING SCREEN READERS AND VOICES
 AAD was designed with the safety of blind users in mind. It excludes recognised screen readers and speech engines, including Huawei ScreenReader, TalkBack and third-party tools, even when processing all recommendations. AAD rechecks protection before restoring an app and stops further changes if required data is unavailable. Huawei support covers devices running Android with working ADB. Before your first batch, check that speech works and try changing and restoring one nonessential app. Testing every combination of firmware, screen reader and voice in advance is impossible.
 
+PROTECTING SMARTWATCHES AND FITNESS TRACKERS
+Using a Garmin watch with a Samsung phone? AAD protects recognised watch and fitness band apps, plug-ins and sync services regardless of the phone brand. Protection applies to automatic and manual actions even after database updates and while the watch is disconnected.
+
+Examples include Galaxy Wearable, Samsung Health, Mi Fitness, Zepp, Zepp Life, Moto Watch, Origin Health by vivo, Garmin Connect, Huawei Health, HONOR Health, OHealth, realme Link, Google Pixel Watch, Fitbit, Polar Flow, Suunto, COROS, Gadgetbridge and apps for children’s watches. AAD checks its local list and the Android watch profile. A generic service for connecting a PC or accessory is insufficient. New or unfamiliar apps may go unrecognised.
+
+After scanning the phone, press Alt+A to open All apps. Search by app or package name. In the Protected filter, press F2 to read the reason. If AAD changed an app in the past, press Alt+O to check recovery options.
+
 RECOVERY
 Scan the same phone and press Alt+O. The list includes previous AAD changes, records from version 1.0 and any unfinished attempts. Press Space to check an app, then Alt+V to restore it. Alt+D restores the entire list. Press Alt+O again to return to recommendations.
 
-AAD re-enables disabled apps. For previously removed apps, it tries to restore the system copy on the phone. This also applies after upgrading to Android 17. Recovery cannot guarantee the same app version, sign-in state or data. If the manufacturer has removed the original copy, use an official app store. The change record is not a backup.
+Recovery re-enables apps disabled by AAD. After removal it tries to restore the system copy. If the app was already disabled before the first AAD action, AAD tries to return it to that state. If AAD disabled it and you later removed it in AAD, recovery targets the original enabled state. The change log is not a backup. The same version, sign-in state and all data cannot be guaranteed. Without a system copy, you may need to reinstall the app.
 
 DRIVERS AND PRIVACY
 If the phone is missing, try another data cable or USB port. Select file transfer instead of charging only. Alt+U opens the USB driver assistant. If Windows detects an ADB or Fastboot interface without a driver, AAD can offer an exact match from Windows Update. Approve administrator access only for this step. In the new window choose Find driver. Confirm installation separately. If no match is available, choose Manufacturer websites or check optional updates in Windows Update. For a realme phone, use a driver for your specific model. Google's USB driver does not cover every brand.
@@ -117,4 +157,4 @@ https://www.notebookcheck.net/How-to-turn-off-ads-on-Xiaomi-phones-quickly.12278
 https://consumer.huawei.com/en/sustainability/information-accessibility/
 Android Debloat List, Copyright (C) 2022 Muntashir Al-Islam, AGPL v3 or later. Data files include aosp, carrier, google, misc and oem.
 https://github.com/MuntashirAkon/android-debloat-list
-Accessible Android Debloater 1.5.0 is available in the accompanying source archive. The application code and UAD-ng are provided under GPL v3. Android Debloat List is covered by AGPL v3. Google tools are downloaded separately and are subject to Google's licence. The texts of the two free software licences follow.
+Accessible Android Debloater 1.6.0 is available in the accompanying source archive. The application code and UAD-ng are provided under GPL v3. Android Debloat List is covered by AGPL v3. Google tools are downloaded separately and are subject to Google's licence. The texts of the two free software licences follow.

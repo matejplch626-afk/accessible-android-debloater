@@ -37,7 +37,7 @@ internal sealed class InventoryForm:Form {
         body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
         for(int i=0;i<9;i++)body.RowStyles.Add(i==5||i==6?new RowStyle(SizeType.Percent,i==5?65:35):new RowStyle(SizeType.AutoSize));
         Controls.Add(body);
-        group.Items.AddRange(new object[]{Ui.Every,Ui.OnlyOff,Ui.MainGroup,Ui.ReviewGroup,Ui.ProtectedGroup,Ui.Kept});
+        group.Items.AddRange(new object[]{Ui.Every,Ui.OnlyOff,Ui.MainGroup,Ui.ReviewGroup,Ui.ProtectedGroup,Ui.Kept,Ui.MsList});
         group.SelectedIndex=0;
         var close=new Button{Text=Ui.Close,AutoSize=true,DialogResult=DialogResult.Cancel,TabIndex=1};
         var bar=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,TabIndex=8};
@@ -68,16 +68,24 @@ internal sealed class InventoryForm:Form {
     bool Locked(string p){int uid=scan.Installed[p];return scan.Protected.Contains(p)||Catalog.Banned(p)||uid<10000||uid>=100000||shared.Contains(uid);}
     int Route(string p){
         if(Locked(p))return 0;
-        if(scan.Disabled.Contains(p))return history.Contains(p)?3:0;
-        return scan.Offer(p)?1:scan.Review.Contains(p)?2:0;
+        if(scan.Disabled.Contains(p)&&!scan.CanRemoveSelected(p))return history.Contains(p)?3:0;
+        if(scan.Accessory(p))return 0;
+        return scan.MicrosoftChoices.Contains(p)?4:scan.Offer(p)?1:scan.Review.Contains(p)?2:0;
     }
     internal string Explanation(string p){
+        return ExplainState(p)+(scan.CanRemoveSelected(p)?" "+scan.RemovalHint(p):"");
+    }
+    string ExplainState(string p){
+        if(scan.Accessory(p))return (WatchGuard.Known(p)?Ui.WatchProtected:Ui.AccessoryProtected)+
+            (scan.Disabled.Contains(p)&&history.Contains(p)&&!Locked(p)?" "+Ui.InRecovery:"");
         if(scan.Protected.Contains(p)||Catalog.Banned(p))return Ui.ProtectedRole;
         if(Locked(p))return Ui.ProtectedId;
+        if(scan.Disabled.Contains(p)&&scan.CanRemoveSelected(p))return (scan.MicrosoftChoices.Contains(p)?Ui.MsCanDisable:Ui.InReview)+" "+scan.ManualInfo(p)+(history.Contains(p)?" "+Ui.InRecovery:"");
         if(scan.Disabled.Contains(p))return (history.Contains(p)?Ui.InRecovery:Ui.NotOurs)+" "+Ui.OffHint;
         if(db.Withheld.Contains(p))return Ui.Withheld;
-        if(scan.Offer(p))return Ui.InMain+" "+db.Origin[p];
-        if(scan.Review.Contains(p))return Ui.InReview+" "+db.Origin[p];
+        if(scan.MicrosoftInfo.ContainsKey(p))return scan.MicrosoftInfo[p];
+        if(scan.Offer(p))return Ui.InMain+" "+db.Origin[p]+(scan.CanRemoveSelected(p)?" "+Ui.StrictRemove+(scan.SystemApps.Contains(p)?"":" "+Ui.NoCopyWarning):"");
+        if(scan.Review.Contains(p))return Ui.InReview+" "+scan.ManualInfo(p)+" "+db.Origin[p];
         if(!scan.SystemApps.Contains(p)&&!scan.Provisioned.ContainsKey(p))return Ui.NoPreload;
         if(!db.Names.ContainsKey(p))return Ui.Unverified;
         if(db.Browsers.Contains(p))return Ui.NoBrowser;
@@ -94,10 +102,12 @@ internal sealed class InventoryForm:Form {
             foreach(string p in installed){
                 string title=db.Display(p);
                 if(title.IndexOf(term,StringComparison.CurrentCultureIgnoreCase)<0&&p.IndexOf(term,StringComparison.OrdinalIgnoreCase)<0)continue;
-                bool off=scan.Disabled.Contains(p),main=scan.Offer(p),review=scan.Review.Contains(p),locked=Locked(p);
-                if((filter==1&&!off)||(filter==2&&!main)||(filter==3&&!review)||(filter==4&&!locked)||(filter==5&&(main||review)))continue;
+                bool off=scan.Disabled.Contains(p),main=scan.Offer(p),review=scan.Review.Contains(p),locked=Locked(p)||scan.Accessory(p);
+                bool ms=scan.MicrosoftInfo.ContainsKey(p);
+                if((filter==1&&!off)||(filter==2&&!main)||(filter==3&&!review)||(filter==4&&!locked)||
+                    (filter==5&&(main||review||scan.MicrosoftChoices.Contains(p)))||(filter==6&&!ms))continue;
                 string state=off?Ui.Disabled:Ui.Active;
-                string kind=locked?Ui.ProtectedGroup:main?Ui.MainGroup:review?Ui.ReviewGroup:Ui.Kept;
+                string kind=locked?Ui.ProtectedGroup:main?Ui.MainGroup:review?Ui.ReviewGroup:ms?Ui.MsCount:Ui.Kept;
                 rows.Items.Add(new Row{Id=p,Title=title+" • "+state+" • "+kind+(p==title?"":" • "+p)});
             }
             if(rows.Items.Count>0)rows.SelectedIndex=0;
@@ -111,7 +121,7 @@ internal sealed class InventoryForm:Form {
         reason.Text=p==null?Ui.NoMatches:db.Display(p)+(db.Display(p)==p?"":" ("+p+")")+"\r\n"+Explanation(p);
         reason.Select(0,0);
         go.Enabled=go.Visible=route!=0;
-        go.Text=route==1?Ui.GoMain:route==2?Ui.GoReview:Ui.GoRestore;
+        go.Text=route==1?Ui.GoMain:route==2?Ui.GoReview:route==4?Ui.MsGo:Ui.GoRestore;
     }
 }
 internal sealed partial class MainForm {
@@ -126,7 +136,7 @@ internal sealed partial class MainForm {
     }
     internal void Locate(string p,int mode){
         if(busy||snapshot==null||p==null)return;
-        if(restoring!=(mode==3)||reviewing!=(mode==2))Fill(snapshot,mode==3,mode==2);
+        if(restoring!=(mode==3)||reviewing!=(mode==2)||microsoft!=(mode==4))Fill(snapshot,mode==3,mode==2,mode==4);
         var target=list.Items.Cast<ListViewItem>().FirstOrDefault(i=>(string)i.Tag==p);
         if(target==null){FocusList();return;}
         list.Focus();target.Selected=true;target.Focused=true;target.EnsureVisible();

@@ -6,7 +6,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 Set-StrictMode -Version Latest
 $root = Split-Path -Parent $PSScriptRoot
 $run = Join-Path $root ('build\distribution-' + [guid]::NewGuid().ToString('N'))
-$source = Join-Path $run 'AAD-1.5.0-source.zip'
+$source = Join-Path $run 'AAD-1.6.0-source.zip'
 $clean = Join-Path $run 'source'
 New-Item -ItemType Directory -Path $run | Out-Null
 Write-Output "Staging $run"
@@ -37,7 +37,7 @@ foreach ($name in $manifest) {
     if ((Get-FileHash -LiteralPath (Join-Path $root $name)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $clean $name)).Hash) { throw "Source mismatch $name" }
 }
 $log = Join-Path $run 'tests.log'
-$expected = if ($ToolsZip) { 365 } else { 362 }
+$expected = if ($ToolsZip) { 569 } else { 566 }
 Push-Location -LiteralPath $root
 try {
     & (Join-Path $clean 'build.ps1') -Test -ToolsZip $ToolsZip *> $log
@@ -49,7 +49,7 @@ foreach ($lang in 'cs','en') {
     $bin = Join-Path $clean "dist\$lang\AAD.exe"
     $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($bin)
     $info | Select-Object FileVersion,CompanyName,ProductName
-    if ($info.FileVersion -ne '1.5.0.0' -or $info.CompanyName -cne (@{cs='Matěj Plch a Codex';en='Matej Plch and Codex'}[$lang])) { throw "Invalid release $lang" }
+    if ($info.FileVersion -ne '1.6.0.0' -or $info.CompanyName -cne (@{cs='Matěj Plch a Codex';en='Matej Plch and Codex'}[$lang])) { throw "Invalid release $lang" }
 }
 Set-Content -LiteralPath (Join-Path $run 'verified.txt') -Value $expected
 Write-Output "Verified $run"

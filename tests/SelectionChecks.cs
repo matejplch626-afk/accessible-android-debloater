@@ -13,7 +13,7 @@ internal static partial class Tests {
         return e.Batch(s,ids,false,CancellationToken.None,_=>{},true);
     }
     static void SelectionChecks(){
-        Check(db.DistinctIds==5440 && db.WithSupplements==5485 && db.Total==5399&&db.Secondary==4801,
+        Check(db.DistinctIds==5440 && db.WithSupplements==5499 && db.Total==5399&&db.Secondary==4801,
             "full case-sensitive union of both snapshots plus supplementary titles");
         Check(db.Origin[AppOnly].Contains("Android Debloat List")&&!db.Origin[AppOnly].Contains("Google Play")&&
             db.Origin[UadOnly].Contains("UAD-ng")&&db.ReviewOnly.Contains(AppOnly)&&db.ReviewOnly.Contains(UadOnly),
@@ -86,7 +86,7 @@ internal static partial class Tests {
         Check(r.Disabled==1&&Batch(e,View(e),new[]{Browser},true).Restored==1,"disable and restore a secondary browser on Android 17");
 
         Files.Root=Fresh();
-        f=new Fake(Assistant,AppOnly,AltAssistant,Ad,"com.facebook.orca",UadOnly);
+        f=new Fake(Assistant,AppOnly,AltAssistant,Ordinary,"com.facebook.orca",UadOnly);
         string launcher=AppOnly+"/.Shop\ncom.facebook.orca/.Main",other=AltAssistant+"/.Service";
         string manifest="android.permission.BIND_VOICE_INTERACTION",voice="null";
         f.Override=c=>c.Contains("category.LAUNCHER")?new Result(0,launcher):
@@ -94,8 +94,8 @@ internal static partial class Tests {
           c.EndsWith("secure voice_interaction_service")?new Result(0,voice):
           c=="dumpsys package "+Assistant?new Result(0,"Package ["+Assistant+"] (x):\n flags=[ SYSTEM ]\n User 0: installed=true enabled=0\n"+manifest):null;
         e=new Engine(f,db);s=View(e);
-        Check(s.Offered.SequenceEqual(new[]{Ad})&&s.Review.Count==4&&s.Review.Contains(Assistant)&&
-            s.Review.Contains(AppOnly)&&s.Review.Contains(UadOnly)&&s.DisableOnly(Assistant),
+        Check(s.Offered.SequenceEqual(new[]{Ordinary})&&s.Review.Count==4&&s.Review.Contains(Assistant)&&
+            s.Review.Contains(AppOnly)&&s.Review.Contains(UadOnly)&&s.DefaultDisable(Assistant)&&s.CanRemoveSelected(Assistant),
             "opt-in review keeps launchable database matches and inactive assistants out of Alt+D");
         using(var window=new MainForm(e)){
             window.Fill(s,false);
@@ -111,10 +111,10 @@ internal static partial class Tests {
             window.Fill(s,false,true);
             Check(window.list.CheckedItems.Count==1,"independent review selection restored");
         }
-        Check(Batch(e,s,new[]{Assistant,AppOnly}).Skipped==2&&Pick(e,s,Ad).Skipped==1&&f.Writes.Count==0,
+        Check(Batch(e,s,new[]{Assistant,AppOnly}).Skipped==2&&Pick(e,s,Ordinary).Skipped==1&&f.Writes.Count==0,
             "backend rejects mixed or forged scopes");
         launcher="bad reply";
-        Check(!View(e).Review.Contains(AppOnly)&&View(e).Offer(Ad),"invalid launcher query does not authorise hidden components");
+        Check(!View(e).Review.Contains(AppOnly)&&View(e).Offer(Ordinary),"invalid launcher query does not authorise hidden components");
         launcher=AppOnly+"/.Shop";
         other="null";
         Check(!View(e).Review.Contains(Assistant),"uncertain assistant role skipped");
@@ -155,13 +155,14 @@ internal static partial class Tests {
             c.EndsWith("secure assistant")?new Result(0,AltAssistant+"/.Service"):null;
         var allExtras=new Engine(pool,db);
         var allScan=View(allExtras);
-        Check(allScan.Offered.Count==0&&db.ReviewOnly.SetEquals(allScan.Review)&&pool.Writes.Count==0,
+        var reviewable=new HashSet<string>(db.ReviewOnly.Where(p=>!WatchGuard.Known(p)&&!MicrosoftApps.Matches(p)));
+        Check(allScan.Offered.Count==0&&reviewable.SetEquals(allScan.Review)&&pool.Writes.Count==0,
             "entire extended catalogue tested as launchable apps, no main-list crossover or writes");
         pool.Tts=AppOnly+"/.Synth";
         pool.TtsData=Assistant+"/.VoiceData";
         pool.Access=UadOnly+"/.Reader";
         allScan=View(allExtras);
-        Check(allScan.Review.Count==db.ReviewOnly.Count-3&&new[]{Assistant,UadOnly,AppOnly}.All(p=>!allScan.Available(p)),
+        Check(allScan.Review.Count==reviewable.Count-3&&new[]{Assistant,UadOnly,AppOnly}.All(p=>!allScan.Available(p)),
             "TTS data, screen readers and speech engines protected across extended catalogue");
         Check(new[]{"com.oplus.phonemanager","com.coloros.codebook","com.coloros.securitykeyboard",
             "com.huawei.parentcontrol","com.oplus.stdsp","com.oplus.pay","com.coloros.dirrecord"}

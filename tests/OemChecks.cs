@@ -56,6 +56,10 @@ internal static partial class Tests {
         copied=true;Check(View(e).Offer(app),"non-realme verified duplicate factory copy");
         source=new string('b',64);Check(!View(e).Available(app),"different APK rejected");source=digest;
         string good="/dev/block/dm-3 /product erofs ro,seclabel 0 0";
+        const string cust="/version/cust/app/GoogleHome/GoogleHome.apk";
+        Check(OemPreloads.Immutable(cust,"/dev/block/dm-24 /version erofs ro,seclabel 0 0")&&
+            !OemPreloads.Immutable(cust,"/dev/block/dm-24 /version erofs rw,seclabel 0 0")&&
+            !OemPreloads.ImagePath("/version/cust/data/GoogleHome/GoogleHome.apk"),"read-only OEM cust app directory only");
         Check(!OemPreloads.Immutable("/product/app/X/x.apk",good+"\n/dev/block/dm-5 /product/app ext4 rw 0 0")&&
             !OemPreloads.Immutable("/product/app/../x.apk",good)&&!OemPreloads.Immutable("/data/app/X/x.apk",good)&&
             !OemPreloads.CopyPath("/data/app/~~X/other.app-X/base.apk",app),"nested mounts, traversal and wrong app name rejected");

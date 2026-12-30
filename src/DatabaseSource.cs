@@ -85,7 +85,7 @@ internal sealed class DataSource {
             !uri.IsDefaultPort||uri.UserInfo.Length!=0)throw new InvalidDataException(Ui.BadData);
         var req=(HttpWebRequest)WebRequest.Create(uri);
         req.Method="GET";req.AllowAutoRedirect=false;req.UseDefaultCredentials=false;
-        req.UserAgent="AccessibleAndroidDebloater/1.5";req.Timeout=15000;req.ReadWriteTimeout=15000;
+        req.UserAgent="AccessibleAndroidDebloater/1.6";req.Timeout=15000;req.ReadWriteTimeout=15000;
         req.CachePolicy=new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
         using(ct.Register(()=>req.Abort()))
         using(var response=(HttpWebResponse)req.GetResponse()){
